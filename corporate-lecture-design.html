@@ -6,6 +6,8 @@
 <meta name="description" content="기업강의, 어떻게 준비하고 설계할 것인가 | Leader Campus 정은교">
 <title>기업강의, 어떻게 준비하고 설계할 것인가 | Leader Campus</title>
 <style>
+.menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}.menu-btn span{display:block;width:22px;height:2px;background:#10284b;border-radius:2px;transition:.2s}.menu-btn.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.on span:nth-child(2){opacity:0}.menu-btn.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
 :root{
   --navy:#10284b;--blue:#2e5aa8;--sky:#eef5ff;--ink:#172033;--muted:#667085;
   --bg:#f4f6fb;--line:#d7dfef;--gold:#c89a4b;--cream:#fff8ea;--white:#fff;
@@ -63,7 +65,7 @@ a{color:inherit}
 footer{background:#09182c;color:#aabbd0;padding:30px 0;font-size:13px}
 .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.quote-grid,.profile{grid-template-columns:1fr}.hero h1{font-size:38px}}
-@media(max-width:620px){.cards{grid-template-columns:1fr}.navlinks{display:none}.hero{padding:58px 0}.hero h1{font-size:31px}.section{padding:50px 0}.section-head{display:block}.section-title{font-size:27px}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.nav{position:relative}.menu-btn{display:flex}.navlinks{display:none;position:fixed;top:68px;left:0;right:0;box-sizing:border-box;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 14px 24px rgba(16,40,75,.12);padding:6px 22px 14px;z-index:100}.navlinks.open{display:flex}.navlinks a{display:block;padding:14px 4px;font-size:16px;border-bottom:1px solid #eef0f4}.hero{padding:58px 0}.hero h1{font-size:31px}.section{padding:50px 0}.section-head{display:block}.section-title{font-size:27px}}
 
 .detail-hero{background:linear-gradient(135deg,#0d2342,#234f89);color:#fff;padding:58px 0 46px}
 .detail-hero h1{font-size:38px;line-height:1.25;margin:8px 0 10px;letter-spacing:-1px}
@@ -93,7 +95,7 @@ footer{background:#09182c;color:#aabbd0;padding:30px 0;font-size:13px}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="container nav"><a class="brand" href="index.html">LEADER CAMPUS</a><nav class="navlinks"><a href="programs.html">8개 과정 한눈에 보기</a><a href="index.html">홈</a></nav></div></header>
+<header class="topbar"><div class="container nav"><a class="brand" href="index.html">LEADER CAMPUS</a><button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="navlinks"><a href="programs.html">8개 과정 한눈에 보기</a><a href="index.html">홈</a></nav></div></header>
 <section class="detail-hero">
   <div class="container">
     <div class="kicker" style="color:#a9c5e8">06 · INSTRUCTOR &amp; PROFESSIONAL</div>
@@ -144,5 +146,6 @@ footer{background:#09182c;color:#aabbd0;padding:30px 0;font-size:13px}
   </aside>
 </div></main>
 <footer><div class="container footer-row"><span>© 2026 Leader Campus · 정은교</span><a href="programs.html">교육 프로그램으로 돌아가기</a></div></footer>
+<script>(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.navlinks');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.classList.remove('on');b.setAttribute('aria-expanded','false');});});})();</script>
 </body>
 </html>
