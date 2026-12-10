@@ -234,3 +234,4 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 .pics.wide{margin-top:40px;gap:20px}
 @media (min-width:861px){.about-two{grid-template-columns:.62fr 1.38fr;gap:40px}}
 @media (min-width:861px){.two.ph{grid-template-columns:.78fr 1.22fr;align-items:center}.ph .philo-img{aspect-ratio:4/3.4}}
+.nw{white-space:nowrap}
