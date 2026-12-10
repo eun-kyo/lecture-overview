@@ -224,4 +224,4 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 .i-end h2{font-size:clamp(24px,3vw,32px)}
 .i-end p{color:#c9d8f2;margin-top:8px}
 @media (max-width:960px){.i-hero-grid,.two,.two.ph{grid-template-columns:1fr;gap:28px}.i-photo{max-width:300px}.f-grid,.cred{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.i-sec{padding:60px 0}.k-grid,.f-grid,.cred,.pics{grid-template-columns:1fr}.ai-band{padding:26px 22px}.ai-band h3{font-size:22px}blockquote{font-size:20px}}
+@media (max-width:640px){.i-sec{padding:60px 0}.k-grid,.f-grid,.cred,.pics,.pics.three{grid-template-columns:1fr}.ai-band{padding:26px 22px}.ai-band h3{font-size:22px}blockquote{font-size:20px}}
