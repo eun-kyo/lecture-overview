@@ -187,7 +187,7 @@ a{color:inherit;text-decoration:none}
 .two.ph{grid-template-columns:1fr 1fr;align-items:center}
 .i-text p{color:var(--muted);font-size:16.5px;margin-bottom:14px}
 .i-text p b{color:var(--navy)}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.pics.three{grid-template-columns:1fr 1fr 1fr}
 .pics img,.philo-img{width:100%;border-radius:16px;object-fit:cover;aspect-ratio:4/3}
 .philo-img{aspect-ratio:1/1}
 .k-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
