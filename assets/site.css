@@ -136,3 +136,32 @@ a{color:inherit;text-decoration:none}
   .c-grid{grid-template-columns:1fr}
   .panel{break-inside:avoid}
 }
+
+/* flagship (주력 과정) */
+.badge.hot{background:#d9534f}
+.angle{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.ang{background:var(--navy);color:#fff;border-radius:12px;padding:16px 14px}
+.ang b{display:block;font-size:30px;line-height:1;color:#f0d49c}
+.ang small{display:block;font-size:11px;color:#a9c0e3;margin:4px 0 8px;letter-spacing:.04em}
+.ang strong{display:block;font-size:16px;margin-bottom:4px}
+.ang p{font-size:13.5px!important;color:#c9d8f2!important;line-height:1.55}
+.quote-line{font-weight:700;color:var(--navy)!important;text-align:center;background:var(--sky);border-radius:10px;padding:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.facts div{background:var(--bg);border-radius:12px;padding:16px}
+.facts b{display:block;font-size:22px;color:var(--navy);line-height:1.3}
+.facts span{font-size:13.5px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs input{display:none}
+.tabs label{cursor:pointer;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);color:var(--navy)}
+.tabs input:checked+label{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tp{display:none;width:100%;margin-top:8px;overflow-x:auto}
+#t7:checked~.p7,#t4:checked~.p4{display:block}
+.tt{width:100%;border-collapse:collapse;font-size:14.5px}
+.tt th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+.tt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tt td:first-child{white-space:nowrap;color:var(--blue);font-weight:700}
+.tt td:nth-child(2){white-space:nowrap;font-weight:700;color:var(--navy)}
+.tt tr.lunch td{background:var(--bg);color:var(--muted)}
+@media (max-width:960px){.angle{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
+@media (max-width:640px){.angle{grid-template-columns:1fr}.tt td:nth-child(2){white-space:normal}}
+@media print{.tp{display:block!important}.tabs label,.tabs input{display:none}}

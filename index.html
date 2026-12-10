@@ -164,6 +164,21 @@ footer b{color:#fff;font-size:17px;letter-spacing:.04em}
 footer a:hover{color:#fff}
 .foot nav{display:flex;gap:20px;flex-wrap:wrap}
 
+.feature{background:linear-gradient(135deg,#0b1a36,#10284b);color:#fff;padding:80px 0}
+.feature-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.feature h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin:10px 0 4px}
+.feature .fsub{font-size:19px;font-weight:700;color:#f0d49c;margin-bottom:16px}
+.feature p{color:#dbe4f3;font-size:16.5px}
+.feature p b{color:#fff}
+.fmeta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.fmeta span{font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:999px}
+.angle-mini{display:grid;gap:10px}
+.angle-mini div{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px}
+.angle-mini b{grid-row:span 2;font-size:30px;color:#f0d49c;text-align:center}
+.angle-mini span{font-weight:800;font-size:16px}
+.angle-mini small{font-size:13px;color:#a9c0e3}
+.hotbadge{display:inline-block;font-size:12px;font-weight:800;background:#d9534f;color:#fff;border-radius:999px;padding:2px 9px;vertical-align:4px}
+@media (max-width:860px){.feature-grid{grid-template-columns:1fr}.feature{padding:60px 0}}
 /* responsive */
 @media (max-width:1000px){
   .grid4,.scores,.quotes{grid-template-columns:1fr 1fr}
@@ -241,6 +256,26 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="feature">
+  <div class="wrap feature-grid">
+    <div>
+      <div class="eyebrow" style="color:#f0d49c">FLAGSHIP PROGRAM · AI 시대 실무 창의력</div>
+      <h2>같은 AI, 다른 결과</h2>
+      <p class="fsub">질문의 각도가 성과를 바꿉니다</p>
+      <p>AI를 쓰는 회사는 많습니다. 다른 결과를 내는 회사는 다르게 묻는 회사입니다. 도구 사용법이 아니라 <b>생각의 순서</b>를 가르치고, 참가자가 가져온 실제 업무 과제로 1페이지 개선 제안서를 완성합니다.</p>
+      <div class="fmeta"><span>기업 임직원</span><span>7시간 정규 / 4시간 압축</span><span>실습 비중 50% 이상</span><span>무료 AI 계정으로 진행</span></div>
+      <a href="same-ai-different-results.html" class="btn btn-gold">강의개요 자세히 보기</a>
+    </div>
+    <div class="angle-mini">
+      <div><b>A</b><span>다시 보기</span><small>고객·현장·조직의 눈으로 문제 재정의</small></div>
+      <div><b>N</b><span>다르게 묻기</span><small>역할·목적·맥락·제약·형식 5요소 질문</small></div>
+      <div><b>G</b><span>넓게 펼치기</span><small>창의 기법 × AI로 아이디어 20개 이상</small></div>
+      <div><b>L</b><span>따져 보기</span><small>사실·출처·편향·현장 경험 4단계 검증</small></div>
+      <div><b>E</b><span>바로 쓰기</span><small>1페이지 제안서와 실천 계획</small></div>
+    </div>
+  </div>
+</section>
+
 <section id="strengths">
   <div class="wrap">
     <div class="eyebrow">Core Strengths</div>
@@ -288,10 +323,10 @@ footer a:hover{color:#fff}
         <span class="lmore">강의개요 보기 →</span>
       </a>
       <a class="card lcard" href="same-ai-different-results.html">
-        <h3>같은 AI, 다른 결과</h3>
-        <div class="sub">질문과 관점을 바꾸는 업무 창의력</div>
-        <div class="meta"><span>전 임직원</span><span>4시간 / 7시간</span></div>
-        <p>같은 업무 과제에 관점과 조건을 바꿔 질문하고 결과를 비교합니다. ‘ANGLE 사고법’(자체 개발)으로 문제를 다시 정의하고, 대안을 검토해 1페이지 개선 제안서를 완성합니다.</p>
+        <h3>같은 AI, 다른 결과 <span class="hotbadge">주력 과정</span></h3>
+        <div class="sub">질문의 각도가 성과를 바꾸는 AI 시대 실무 창의력</div>
+        <div class="meta"><span>기업 임직원</span><span>7시간 / 4시간</span></div>
+        <p>같은 AI에 같은 질문을 하면 누구나 비슷한 답을 받습니다. ANGLE 사고법으로 다시 보고, 다르게 묻고, 넓게 펼치고, 따져 보고, 바로 써서 내 업무의 1페이지 개선 제안서를 완성합니다.</p>
         <span class="lmore">강의개요 보기 →</span>
       </a>
       <a class="card lcard" href="team-leader-interpreter.html">
@@ -311,8 +346,8 @@ footer a:hover{color:#fff}
       <a class="card lcard" href="team-user-manual.html">
         <h3>도형으로 여는 우리 팀 사용설명서</h3>
         <div class="sub">일하는 방식의 차이를 발견하는 팀빌딩</div>
-        <div class="meta"><span>전 직원·팀</span><span>3시간</span></div>
-        <p>도형심리유형 탐색으로 자신의 업무 선호를 설명하고 동료와 비교합니다. 서로에게 필요한 협업 방식을 확인해 ‘우리 팀 사용설명서’를 만듭니다.</p>
+        <div class="meta"><span>전 직원·팀</span><span>3시간 / 5시간</span></div>
+        <p>PTS 도형심리유형(EJ·IJ·EP·IP) 탐색으로 자신의 업무 선호를 설명하고 동료와 비교합니다. 서로에게 필요한 협업 방식을 확인해 ‘우리 팀 사용설명서’를 만듭니다.</p>
         <span class="lmore">강의개요 보기 →</span>
       </a>
     </div>
@@ -320,7 +355,7 @@ footer a:hover{color:#fff}
       <p><b>확장 모듈</b> · 신임리더의 역할 전환과 회복 · 세대·부서 갈등 · 변화관리 리더십 · 팔로워십 · 스트레스 회복</p>
       <p><b>선택 모듈</b> · 위기 상황의 메시지 · AI 면담 리허설</p>
     </div>
-    <div style="text-align:center;margin-top:28px"><a href="programs.html" class="btn btn-ghost">전체 교육과정 14개 보기 →</a></div>
+    <div style="text-align:center;margin-top:28px"><a href="programs.html" class="btn btn-ghost">전체 교육과정 13개 보기 →</a></div>
   </div>
 </section>
 
@@ -396,7 +431,7 @@ footer a:hover{color:#fff}
       <div class="proc"><div class="s">STEP 03</div><h4>현업 적용 설계</h4><p>개인 실천 과제와 팀 적용안을 작성합니다. 교육결과 정리는 사전 협의에 따라 제공합니다.</p></div>
     </div>
     <div class="callout">
-      <p>교육 대상과 현장의 과제를 알려주시면, 목적과 시간에 맞춘 강의계획서를 제안드리겠습니다.</p>
+      <p>교육 대상과 현장의 과제를 알려주시면, 목적과 시간에 맞춘 맞춤 제안서를 보내드리겠습니다.</p>
       <a href="#contact" class="btn btn-navy">교육 문의하기</a>
     </div>
   </div>
