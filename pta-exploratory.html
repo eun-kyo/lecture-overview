@@ -1,151 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="PTA 탐색과정 | Leader Campus 정은교">
-<title>PTA 탐색과정 | Leader Campus</title>
-<style>
-.menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}.menu-btn span{display:block;width:22px;height:2px;background:#10284b;border-radius:2px;transition:.2s}.menu-btn.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-btn.on span:nth-child(2){opacity:0}.menu-btn.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-:root{
-  --navy:#10284b;--blue:#2e5aa8;--sky:#eef5ff;--ink:#172033;--muted:#667085;
-  --bg:#f4f6fb;--line:#d7dfef;--gold:#c89a4b;--cream:#fff8ea;--white:#fff;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.68}
-a{color:inherit}
-.container{max-width:1120px;margin:0 auto;padding:0 22px}
-.topbar{background:#fff;border-bottom:1px solid #e6ebf3;position:sticky;top:0;z-index:10}
-.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{text-decoration:none;font-size:20px;font-weight:950;color:var(--navy);letter-spacing:.4px}
-.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.navlinks a{text-decoration:none;color:#475467;font-size:14px;font-weight:800}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;padding:12px 17px;font-weight:850;background:var(--navy);color:#fff;border:1px solid var(--navy)}
-.btn.alt{background:#fff;color:var(--navy);border-color:var(--line)}
-.kicker{font-size:12px;letter-spacing:1.2px;font-weight:950;color:var(--blue);text-transform:uppercase}
-.hero{background:linear-gradient(135deg,#0d2342 0%,#173b6e 62%,#2e5aa8 100%);color:#fff;padding:78px 0 68px}
-.hero h1{font-size:44px;line-height:1.22;margin:10px 0 16px;letter-spacing:-1.5px}
-.hero p{font-size:18px;color:#dce8f8;max-width:780px;margin:0}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.hero .btn{background:#fff;color:var(--navy);border-color:#fff}
-.hero .btn.alt{background:transparent;color:#fff;border-color:#7897bd}
-.section{padding:70px 0}
-.section.white{background:#fff}
-.section-head{display:flex;justify-content:space-between;gap:30px;align-items:flex-end;margin-bottom:28px}
-.section-title{font-size:31px;line-height:1.3;color:var(--navy);margin:5px 0 0;letter-spacing:-.7px}
-.lead{color:#58677a;max-width:680px;margin:0}
-.cat-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:38px 0 14px}
-.cat-title h2{margin:0;color:var(--navy);font-size:24px}
-.cat-title span{font-size:13px;color:var(--blue);font-weight:900}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;display:flex;flex-direction:column;min-height:300px;box-shadow:0 2px 12px rgba(31,56,100,.04)}
-.card .num{font-size:11px;font-weight:950;letter-spacing:.9px;color:var(--blue)}
-.card h3{font-size:20px;line-height:1.4;color:var(--navy);margin:8px 0 7px}
-.card .subline{color:#6a5a3d;font-weight:800;font-size:13px;margin-bottom:10px}
-.card p{font-size:14px;color:#59677a;margin:0 0 12px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
-.tag{font-size:12px;padding:5px 8px;border-radius:999px;background:#f0f4fa;color:#31517d;font-weight:800}
-.card .more{margin-top:15px;color:var(--blue);font-size:13px;text-decoration:none;font-weight:900}
-.philosophy{background:#0d203b;color:#fff}
-.philosophy .section-title{color:#fff}
-.quote-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
-.quote-box,.principles{border:1px solid #294564;background:#132b4b;border-radius:15px;padding:24px}
-.quote-box p{font-size:22px;line-height:1.6;margin:0}
-.quote-box small{display:block;color:#aec0d8;margin-top:16px}
-.principle{padding:10px 0;border-bottom:1px solid #294564}
-.principle:last-child{border-bottom:0}
-.principle b{display:inline-block;width:62px;color:#fff}
-.principle span{color:#c2d0e2}
-.profile{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
-.profile-card,.profile-copy{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px}
-.profile-card h3{font-size:27px;color:var(--navy);margin:0 0 7px}
-.profile-copy h3{color:var(--navy);margin-top:0}
-footer{background:#09182c;color:#aabbd0;padding:30px 0;font-size:13px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.quote-grid,.profile{grid-template-columns:1fr}.hero h1{font-size:38px}}
-@media(max-width:620px){.cards{grid-template-columns:1fr}.nav{position:relative}.menu-btn{display:flex}.navlinks{display:none;position:fixed;top:68px;left:0;right:0;box-sizing:border-box;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #e4e7ec;box-shadow:0 14px 24px rgba(16,40,75,.12);padding:6px 22px 14px;z-index:100}.navlinks.open{display:flex}.navlinks a{display:block;padding:14px 4px;font-size:16px;border-bottom:1px solid #eef0f4}.hero{padding:58px 0}.hero h1{font-size:31px}.section{padding:50px 0}.section-head{display:block}.section-title{font-size:27px}}
-
-.detail-hero{background:linear-gradient(135deg,#0d2342,#234f89);color:#fff;padding:58px 0 46px}
-.detail-hero h1{font-size:38px;line-height:1.25;margin:8px 0 10px;letter-spacing:-1px}
-.detail-hero .subtitle{font-size:18px;color:#f2dbac;font-weight:800;margin-bottom:12px}
-.detail-hero p{max-width:850px;color:#dce8f8;font-size:16px}
-.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:-24px;position:relative}
-.pill{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 3px 16px rgba(31,56,100,.08)}
-.pill b{display:block;color:var(--blue);font-size:12px;margin-bottom:4px}
-.detail-main{padding:42px 0 68px}
-.detail-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:22px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;margin-bottom:16px}
-.panel h2{color:var(--navy);font-size:21px;margin:0 0 13px}
-.panel p{color:#536277;margin:0}
-.obj-list,.effect-list{padding-left:21px;margin:0}
-.obj-list li,.effect-list li{margin-bottom:8px}
-.modules{display:grid;gap:10px}
-.module{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fbfcfe}
-.module strong{display:block;color:var(--navy);margin-bottom:4px}
-.module span{color:#59677a;font-size:14px}
-.activity-list{display:flex;flex-wrap:wrap;gap:8px}
-.activity{background:#eef5ff;color:#294d7b;border-radius:999px;padding:7px 10px;font-size:12.5px;font-weight:800}
-.side-note{background:var(--cream);border-color:#ead7ad}
-.next-links{display:grid;gap:9px}
-.next-links a{text-decoration:none;color:var(--blue);font-weight:850}
-@media(max-width:850px){.summary-grid{grid-template-columns:1fr 1fr}.detail-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.summary-grid{grid-template-columns:1fr}.detail-hero h1{font-size:30px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTA 탐색과정 | Leader Campus 정은교</title>
+<meta name="description" content="PTS의 기본 원리를 이해하고 자기탐색을 직접 경험하며, 미래의 강사·상담자로서 참가자가 자신의 언어를 발견하도록 돕는 기본 자세를 익히는 과정입니다.">
+<meta property="og:title" content="PTA 탐색과정 | Leader Campus">
+<meta property="og:description" content="PTS의 기본 원리를 이해하고 자기탐색을 직접 경험하며, 미래의 강사·상담자로서 참가자가 자신의 언어를 발견하도록 돕는 기본 자세를 익히는 과정입니다.">
+<meta property="og:image" content="https://leadercampus.co.kr/images/profile.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header class="topbar"><div class="container nav"><a class="brand" href="index.html">LEADER CAMPUS</a><button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="navlinks"><a href="programs.html">8개 과정 한눈에 보기</a><a href="index.html">홈</a></nav></div></header>
-<section class="detail-hero">
-  <div class="container">
-    <div class="kicker" style="color:#a9c5e8">07 · INSTRUCTOR &amp; PROFESSIONAL</div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">LEADER CAMPUS<small>정은교 · 조직 소통·리더십 전문강사</small></a>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu"><li><a href="index.html#fields">강의 분야</a></li><li><a href="programs.html">전체 교육과정</a></li><li><a href="index.html#record">출강·후기</a></li><li><a href="instructor_web.html">강사 소개</a></li><li><a href="index.html#contact" class="cta">교육 문의</a></li></ul>
+  </div>
+</header>
+<section class="c-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="programs.html">전체 교육과정</a> › <a href="programs.html#instructor">강사·전문가 성장</a></div>
+    <div class="kicker">13 · INSTRUCTOR &amp; PROFESSIONAL </div>
     <h1>PTA 탐색과정</h1>
     <div class="subtitle">PTS를 이해하는 것에서, 사람의 언어를 발견하도록 돕는 시작</div>
     <p>PTS의 기본 원리를 이해하고 자기탐색을 직접 경험하며, 미래의 강사·상담자로서 참가자가 자신의 언어를 발견하도록 돕는 기본 자세를 익히는 과정입니다.</p>
   </div>
 </section>
-<div class="container summary-grid">
-  <div class="pill"><b>교육대상</b>PTS를 활용한 강의·상담과 자기탐색에 관심 있는 예비 전문가</div>
-  <div class="pill"><b>교육시간</b>총 9시간</div>
-  <div class="pill"><b>교육방식</b>강의 · 자기탐색 · 그룹활동 · Mind Play</div>
-  <div class="pill"><b>핵심도구</b>PTS 기본 원리 · 질문 · 기다림 · 반영</div>
-</div>
-
-<main class="detail-main"><div class="container detail-grid">
+<div class="wrap pills"><div class="pill"><b>교육대상</b>PTS를 활용한 강의·상담과 자기탐색에 관심 있는 예비 전문가</div><div class="pill"><b>교육시간</b>총 9시간</div><div class="pill"><b>교육방식</b>강의 · 자기탐색 · 그룹활동 · Mind Play</div><div class="pill"><b>핵심도구</b>PTS 기본 원리 · 질문 · 기다림 · 반영</div></div>
+<main class="wrap c-grid">
   <div>
-    <section class="panel">
-      <h2>과정 목적</h2>
-      <p>PTS의 기본 원리를 이해하고 자기탐색을 직접 경험하며, 미래의 강사·상담자로서 참가자가 자신의 언어를 발견하도록 돕는 기본 자세를 익히는 과정입니다.</p>
-    </section>
-    <section class="panel">
-      <h2>학습목표</h2>
-      <ul class="obj-list"><li>PTS의 기본 원리와 탐색 관점을 설명할 수 있다.</li><li>자신의 심리적 선호와 현재 모습을 PTS를 활용해 탐색할 수 있다.</li><li>유형을 단정적 이름표가 아니라 탐색을 위한 가설로 사용할 수 있다.</li><li>참가자의 경험을 끌어내기 위한 질문·기다림·피드백의 기본 자세를 적용할 수 있다.</li></ul>
-    </section>
-    <section class="panel">
-      <h2>주요 커리큘럼</h2>
-      <div class="modules"><div class="module"><strong>1. 오리엔테이션과 PTS의 관점</strong><span>‘나는 무슨 유형인가’에서 멈추지 않고, 아직 발견하지 못한 자신을 탐색하는 관점을 익힙니다.</span></div><div class="module"><strong>2. 현재 마음과 정서반응 탐색</strong><span>현재 자주 사용하는 심리적 언어와 멀리 느껴지는 언어를 배치하고 경험을 이야기합니다.</span></div><div class="module"><strong>3. 주요 심리지표 탐색</strong><span>에너지 방향, 정보인식, 의사결정, 생활방식 등 PTS의 주요 척도를 직접 탐색합니다.</span></div><div class="module"><strong>4. 심리다이아와 자기 의미화</strong><span>결과를 판정으로 끝내지 않고 상위·하위 가치와 삶의 경험을 연결해 자기 언어로 의미화합니다.</span></div><div class="module"><strong>5. 그룹활동과 Mind Play</strong><span>타인의 결과를 해석해 주기보다 질문하고 기다리며 참가자가 자기 경험을 말하도록 돕습니다.</span></div><div class="module"><strong>6. 미래 강사·상담자의 시선</strong><span>질문을 어떻게 던지는지, 언제 해석을 멈추는지, 참가자의 말을 어떻게 정확하게 반영하는지 관찰하고 연습합니다.</span></div></div>
-    </section>
+    
+    <section class="panel"><h2>학습목표</h2><ul class="obj"><li>PTS의 기본 원리와 탐색 관점을 설명할 수 있다.</li><li>자신의 심리적 선호와 현재 모습을 PTS를 활용해 탐색할 수 있다.</li><li>유형을 단정적 이름표가 아니라 탐색을 위한 가설로 사용할 수 있다.</li><li>참가자의 경험을 끌어내기 위한 질문·기다림·피드백의 기본 자세를 적용할 수 있다.</li></ul></section>
+    <section class="panel"><h2>교육 내용과 진행 흐름</h2><div class="modules"><div class="module"><span class="mn">01</span><div><strong>오리엔테이션과 PTS의 관점</strong><p>‘나는 무슨 유형인가’에서 멈추지 않고, 아직 발견하지 못한 자신을 탐색하는 관점을 익힙니다.</p></div></div><div class="module"><span class="mn">02</span><div><strong>현재 마음과 정서반응 탐색</strong><p>현재 자주 사용하는 심리적 언어와 멀리 느껴지는 언어를 배치하고 경험을 이야기합니다.</p></div></div><div class="module"><span class="mn">03</span><div><strong>주요 심리지표 탐색</strong><p>에너지 방향, 정보인식, 의사결정, 생활방식 등 PTS의 주요 척도를 직접 탐색합니다.</p></div></div><div class="module"><span class="mn">04</span><div><strong>심리다이아와 자기 의미화</strong><p>결과를 판정으로 끝내지 않고 상위·하위 가치와 삶의 경험을 연결해 자기 언어로 의미화합니다.</p></div></div><div class="module"><span class="mn">05</span><div><strong>그룹활동과 Mind Play</strong><p>타인의 결과를 해석해 주기보다 질문하고 기다리며 참가자가 자기 경험을 말하도록 돕습니다.</p></div></div><div class="module"><span class="mn">06</span><div><strong>미래 강사·상담자의 시선</strong><p>질문을 어떻게 던지는지, 언제 해석을 멈추는지, 참가자의 말을 어떻게 정확하게 반영하는지 관찰하고 연습합니다.</p></div></div></div></section>
   </div>
   <aside>
-    <section class="panel">
-      <h2>참여형 활동</h2>
-      <div class="activity-list"><span class="activity">PTS 자기탐색</span><span class="activity">경험 기반 질문과 나눔</span><span class="activity">Mind Play</span><span class="activity">상위·하위 가치 이야기하기</span><span class="activity">질문·기다림·반영 연습</span></div>
-    </section>
-    <section class="panel">
-      <h2>기대 효과</h2>
-      <ul class="effect-list"><li>자신의 유형보다 자신의 경험과 이유를 더 구체적인 언어로 표현할 수 있습니다.</li><li>타인의 결과를 성급히 해석하지 않고 탐색을 돕는 질문 태도를 익힐 수 있습니다.</li><li>후속 강사과정에서 PTS를 교육적으로 활용하기 위한 기본 경험을 갖출 수 있습니다.</li></ul>
-    </section>
-    <section class="panel side-note">
-      <h2>Leader Campus 진행 방식</h2>
-      <p>설명만 듣는 교육보다 질문, 자기성찰, 경험 공유, 토론과 실습을 통해 참가자가 자신의 언어로 답을 찾고 현업 행동으로 연결하도록 진행합니다.</p>
-    </section>
-    <section class="panel">
-      <h2>같은 카테고리 과정</h2>
-      <div class="next-links"><a href="corporate-lecture-design.html">· 기업강의, 어떻게 준비하고 설계할 것인가</a><a href="pta-instructor.html">· PTA 강사과정</a></div>
-    </section>
+    <section class="panel"><h2>참여형 활동</h2><div class="chips"><span class="chip">PTS 자기탐색</span><span class="chip">경험 기반 질문과 나눔</span><span class="chip">Mind Play</span><span class="chip">상위·하위 가치 이야기하기</span><span class="chip">질문·기다림·반영 연습</span></div></section>
+    
+    <section class="panel"><h2>기대 효과</h2><ul class="check"><li>자신의 유형보다 자신의 경험과 이유를 더 구체적인 언어로 표현할 수 있습니다.</li><li>타인의 결과를 성급히 해석하지 않고 탐색을 돕는 질문 태도를 익힐 수 있습니다.</li><li>후속 강사과정에서 PTS를 교육적으로 활용하기 위한 기본 경험을 갖출 수 있습니다.</li></ul></section>
+    <section class="panel soft"><h2>운영 안내</h2><p>질문 → 개인 성찰 → 경험 공유 → 토론 → 사례·실습 → 현업 적용의 흐름으로 진행합니다. 교육 대상과 현장 과제에 맞춰 시간과 내용을 조정해 강의계획서로 제안드립니다.</p></section>
+    <section class="panel cta-box"><h2>이 과정 문의하기</h2><p>souveraine@naver.com<br>010-5294-6207</p><a class="btn btn-gold" href="mailto:souveraine@naver.com?subject=%5B%EA%B5%90%EC%9C%A1%EB%AC%B8%EC%9D%98%5D%20PTA%20%ED%83%90%EC%83%89%EA%B3%BC%EC%A0%95">메일로 문의하기</a></section>
+    <section class="panel"><h2>같은 분야 과정</h2><div class="sib"><a href="corporate-lecture-design.html">기업강의, 어떻게 준비하고 설계할 것인가</a><a href="pta-instructor.html">PTA 강사과정</a></div></section>
   </aside>
-</div></main>
-<footer><div class="container footer-row"><span>© 2026 Leader Campus · 정은교</span><a href="programs.html">교육 프로그램으로 돌아가기</a></div></footer>
-<script>(function(){var b=document.querySelector('.menu-btn'),n=document.querySelector('.navlinks');if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.classList.toggle('on',o);b.setAttribute('aria-expanded',o);});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.classList.remove('on');b.setAttribute('aria-expanded','false');});});})();</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><b>LEADER CAMPUS</b><p>대표 정은교 · souveraine@naver.com · 010-5294-6207</p><p>© 2026 Leader Campus. All rights reserved.</p></div>
+    <nav><a href="index.html">홈</a><a href="programs.html">전체 교육과정</a><a href="instructor_web.html">강사 프로필</a><a href="index.html#contact">교육 문의</a></nav>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
 </body>
 </html>
