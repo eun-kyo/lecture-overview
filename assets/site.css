@@ -228,3 +228,5 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 .angle-slogan{margin:22px 0 14px;padding:24px 20px;border-radius:14px;background:#13294b;text-align:center}
 .angle-slogan .en{margin:0;font-weight:800;font-size:20px;line-height:1.5;color:#f0d49c!important}
 .angle-slogan .ko{margin:10px 0 0;font-size:15px;color:#e3ebf6!important}
+
+@media (max-width:860px){.pc-br{display:none}}
