@@ -94,17 +94,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 /* track record */
 .scores{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .score{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px 24px}
-.score b{font-size:34px;font-weight:800;color:#f0d49c;line-height:1.1}
+.score .lbl{display:inline-block;font-size:12px;font-weight:700;color:#10284b;background:#f0d49c;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.score .sub2{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15);color:#f0d49c!important;font-weight:600}
+.rv-title{font-size:21px;color:var(--navy);margin:44px 0 0}
+.score b{display:block;font-size:34px;font-weight:800;color:#f0d49c;line-height:1.1}
 .score b small{font-size:16px;color:#c9d8f2;font-weight:600}
 .score h4{font-size:16px;margin:10px 0 2px}
 .score p{font-size:14px;color:#c9d8f2}
 .clients{margin-top:22px;font-size:15px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
 .clients b{color:var(--navy)}
-.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:28px}
+.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:16px}
 .gallery figure{border-radius:14px;overflow:hidden;position:relative;height:260px;background:#eee}
 .gallery img{width:100%;height:100%;object-fit:cover}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-size:13px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .quote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:20px 22px;font-size:15px}
 .quote small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
 
@@ -251,7 +254,7 @@ footer a:hover{color:#fff}
   <div class="wrap stats" style="padding:0">
     <div class="stat"><b>27년</b><span>공기업(KOBACO) 현장 경험</span></div>
     <div class="stat"><b>17년</b><span>CEO 스피치 전담 작성</span></div>
-    <div class="stat"><b>4.6~4.8</b><span>교육 만족도 (5점 만점)</span></div>
+    <div class="stat"><b>4.6 이상</b><span>기관별 강사 만족도 (5점 만점)</span></div>
     <div class="stat"><b style="font-size:clamp(18px,2vw,24px);padding-top:4px">PTS·MBTI·FIRO-B</b><span>심리유형 진단 전문성</span></div>
   </div>
 </section>
@@ -362,25 +365,33 @@ footer a:hover{color:#fff}
 <section id="record" class="alt">
   <div class="wrap">
     <div class="eyebrow">Track Record</div>
-    <h2 class="title">주요 출강과 교육생 피드백</h2>
+    <h2 class="title">출강 실적과 수강생 후기</h2>
+    <p class="lead">기관이 실시한 교육 만족도 조사 결과입니다. (5점 만점)</p>
     <div class="scores">
-      <div class="score"><b>4.80<small> / 5</small></b><h4>은평문화재단</h4><p>변화하는 리더, 변화관리 리더십 · 2025</p></div>
-      <div class="score"><b>4.78<small> / 5</small></b><h4>국방기술진흥연구소</h4><p>의사소통 향상 및 조직개발 · 2024</p></div>
-      <div class="score"><b>4.64<small> / 5</small></b><h4>(재)홍천메디칼허브연구소</h4><p>임직원 윤리·청렴교육 · 2026</p></div>
-      <div class="score"><b>4.61<small> / 5</small></b><h4>㈜디노</h4><p>리더십·소통·직장예절 · 2026</p></div>
+      <div class="score"><span class="lbl">강사 설명·예시</span><b>5.0<small> / 5</small></b><h4>은평문화재단</h4><p>성격유형으로 풀어보는 변화하는 리더 · 2025 · 4시간</p><p class="sub2">전반적 만족도 4.8 · 업무 도움 4.8</p></div>
+      <div class="score"><span class="lbl">강사 설명·예시</span><b>4.86<small> / 5</small></b><h4>(재)홍천메디칼허브연구소</h4><p>임직원 청렴·윤리교육 · 2026 · 2시간</p><p class="sub2">전반적 만족도 4.64 · 4·5점 응답 92.9%</p></div>
+      <div class="score"><span class="lbl">강사 만족도</span><b>4.78<small> / 5</small></b><h4>국방기술진흥연구소</h4><p>그룹별 팀빌딩 · PTS 심리유형 · 도형심리 · 2024</p><p class="sub2">교과목 만족도 4.67</p></div>
+      <div class="score"><span class="lbl">강사 진행</span><b>4.61<small> / 5</small></b><h4>㈜디노</h4><p>PTS 리더십·소통 & 비즈니스 매너 워크숍 · 2026</p><p class="sub2">전체 평균 4.46 · 부정 의견 0건</p></div>
     </div>
+    <h3 class="rv-title">수강생 후기</h3>
+    <div class="quotes">
+      <div class="quote">“어떻게가 아니라 왜를 알게 된 시간”<small>— (재)홍천메디칼허브연구소 교육생</small></div>
+      <div class="quote">“같은 말도 사람마다 알아듣는 게 다르다는 것을 알았다”<small>— ㈜디노 교육생</small></div>
+      <div class="quote">“팀장으로 자신을 되돌아볼 수 있는 기회가 되었음”<small>— 은평문화재단 교육생</small></div>
+      <div class="quote">“팀원 간 평소 소통이 힘든 부분에 대해서도 대화가 가능해, 잘 몰랐던 부분을 이해하게 됐다”<small>— 국방기술진흥연구소 교육생</small></div>
+      <div class="quote">“교육 현장에 맞는 워크시트를 준비해 주셔서, 직접 작성하며 더 오래 기억에 남는 교육”<small>— (재)홍천메디칼허브연구소 교육생</small></div>
+      <div class="quote">“상대방과 대화가 잘 통하지 않는 이유가 지식의 차이가 아니란 걸 알았다”<small>— ㈜디노 교육생</small></div>
+      <div class="quote">“유형별 리더십에 대한 구체적인 설명과 직원 피드백 사례가 유익했고, 직원들과의 소통에 바로 활용해 볼 수 있다”<small>— 은평문화재단 교육생</small></div>
+      <div class="quote">“전 직원의 속마음을 알 수 있어서 즐거웠습니다. 매년 있었으면 좋겠네요”<small>— ㈜디노 교육생</small></div>
+      <div class="quote">“개념이 쉽고 명쾌했습니다”<small>— (재)홍천메디칼허브연구소 교육생</small></div>
+    </div>
+    <h3 class="rv-title">출강 현장</h3>
     <div class="gallery">
       <figure><img src="images/class-dino.jpg" alt="㈜디노 창립 9주년 미래 성장 워크숍"></figure>
       <figure><img src="images/class-hongcheon.jpg" alt="(재)홍천메디칼허브연구소 참여형 교육"></figure>
       <figure><img src="images/class-workshop.jpg" alt="㈜오성첨단소재 교육 워크숍"></figure>
     </div>
-    <div class="quotes">
-      <div class="quote">“잘 몰랐던 부분에 대한 이해 증진”<small>— 국방기술진흥연구소 교육생</small></div>
-      <div class="quote">“팀장으로 자신을 되돌아 볼 수 있는 기회가 되었음”<small>— 은평문화재단 교육생</small></div>
-      <div class="quote">“연구소의 존재 이유에 대한 명확한 설명과 예시”<small>— (재)홍천메디칼허브연구소 교육생</small></div>
-      <div class="quote">“비즈니스 프로토콜 시간, 함께 참여하고 기준을 정할 수 있어 좋았음”<small>— ㈜디노 교육생</small></div>
-    </div>
-  </div>
+      </div>
 </section>
 
 <section id="instructor">
