@@ -211,7 +211,7 @@ main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
     <!-- 교안 -->
     <section id="tab-decks" hidden>
       <div class="sec-h">
-        <div><h2>공개 교안 <span class="badge b-pub">홈페이지 교안 메뉴에 보임</span></h2><p>위에 있는 교안이 홈페이지에서도 먼저 보입니다. ▲▼로 순서를 바꿀 수 있습니다.</p></div>
+        <div><h2>공유용 교안 <span class="badge b-pub">링크로 공유 가능</span></h2><p>홈페이지 메뉴에는 보이지 않습니다. ‘보기’ 주소를 보낸 사람만 열어 볼 수 있습니다.</p></div>
         <button class="btn gold" data-add="deck">+ 교안 올리기</button>
       </div>
       <div class="list" id="pubList"></div>
@@ -493,7 +493,7 @@ function renderDecks() {
       '<div class="acts"><button class="btn sm" data-a="up" data-i="' + i + '"' + (i ? '' : ' disabled') + '>▲</button><button class="btn sm" data-a="down" data-i="' + i + '"' + (i < M.length - 1 ? '' : ' disabled') + '>▼</button>' +
       '<a class="btn sm" href="' + esc(d.file) + '" target="_blank" rel="noopener">보기</a><button class="btn sm" data-a="edit" data-i="' + i + '">수정</button>' +
       '<button class="btn sm" data-a="hide" data-i="' + i + '">비공개로</button><button class="btn sm danger" data-a="del" data-i="' + i + '">삭제</button></div></div>';
-  }).join('') : '<div class="empty">공개 교안이 없습니다. 오른쪽 위 ‘+ 교안 올리기’로 추가하세요.</div>';
+  }).join('') : '<div class="empty">공유용 교안이 없습니다. 오른쪽 위 ‘+ 교안 올리기’로 추가하세요.</div>';
 
   const P = S.data.privateDecks;
   $('#priList').innerHTML = P.length ? P.map((d, i) =>
@@ -501,7 +501,7 @@ function renderDecks() {
     (d.category ? '<span class="badge b-cat">' + esc(d.category) + '</span>' : '') + '<span>' + esc(d.fileName) + ' · ' + fmtSize(d.size || 0) + '</span>' + (d.date ? '<span>· ' + esc(d.date) + '</span>' : '') + '</div>' +
     (d.desc ? '<div class="m">' + esc(d.desc) + '</div>' : '') + '</div>' +
     '<div class="acts"><button class="btn sm pri" data-p="open" data-i="' + i + '">열기</button><button class="btn sm" data-p="save" data-i="' + i + '">내려받기</button><button class="btn sm" data-p="edit" data-i="' + i + '">수정</button>' +
-    '<button class="btn sm" data-p="show" data-i="' + i + '">공개로</button><button class="btn sm danger" data-p="del" data-i="' + i + '">삭제</button></div></div>'
+    '<button class="btn sm" data-p="show" data-i="' + i + '">공유용으로</button><button class="btn sm danger" data-p="del" data-i="' + i + '">삭제</button></div></div>'
   ).join('') : '<div class="empty">비공개 교안이 없습니다. ‘+ 교안 올리기’에서 ‘나만 보기’를 고르면 여기에 암호화되어 보관됩니다.</div>';
 }
 
@@ -518,7 +518,7 @@ $('#pubList').addEventListener('click', async e => {
     renderDecks();
   } else if (b.dataset.a === 'edit') deckForm('pub', i);
   else if (b.dataset.a === 'del') {
-    if (!confirm('‘' + d.title + '’ 교안을 홈페이지에서 삭제할까요?')) return;
+    if (!confirm('‘' + d.title + '’ 교안을 삭제할까요?')) return;
     const ch = [];
     if (d.file && (d.managed || isManaged(d.file))) ch.push({ path: d.file, content: null });
     else if (d.file && confirm('원본 파일(' + d.file + ')도 홈페이지에서 지울까요?\n‘취소’를 누르면 목록에서만 빠지고 파일 주소는 남습니다.')) ch.push({ path: d.file, content: null });
@@ -528,7 +528,7 @@ $('#pubList').addEventListener('click', async e => {
     if (!await run('삭제 중…', () => commit(ch, '교안 삭제: ' + d.title), '삭제했습니다.')) S.materials = old;
     renderDecks();
   } else if (b.dataset.a === 'hide') {
-    if (!confirm('‘' + d.title + '’을(를) 홈페이지에서 내리고 나만 보는 비공개 교안으로 옮길까요?')) return;
+    if (!confirm('‘' + d.title + '’을(를) 나만 보는 비공개 교안으로 옮길까요? 공유 링크는 더 이상 열리지 않습니다.')) return;
     let removeFile = d.managed || isManaged(d.file);
     if (!removeFile) removeFile = confirm('원본 파일(' + d.file + ')도 홈페이지에서 지울까요?\n지우지 않으면 주소를 아는 사람은 계속 볼 수 있습니다.');
     const oldM = M.slice(), oldP = S.data.privateDecks.slice();
@@ -586,7 +586,7 @@ $('#priList').addEventListener('click', async e => {
     if (!await run('삭제 중…', async () => commit([{ path: d.path, content: null }, { path: 'data/vault.json', content: await packVault() }], '비공개 교안 삭제'), '삭제했습니다.')) S.data.privateDecks = old;
     renderDecks();
   } else if (b.dataset.p === 'show') {
-    if (!confirm('‘' + d.title + '’을(를) 홈페이지 교안 메뉴에 공개할까요?')) return;
+    if (!confirm('‘' + d.title + '’을(를) 링크로 공유할 수 있는 교안으로 바꿀까요?')) return;
     const oldM = S.materials.slice(), oldP = P.slice();
     await run('공개로 옮기는 중…', async () => {
       const bytes = await privBytes(d);
@@ -596,7 +596,7 @@ $('#priList').addEventListener('click', async e => {
       try {
         await commit([{ path: file, content: bytes }, { path: d.path, content: null }, { path: 'data/materials.json', content: materialsJSON() }, { path: 'data/vault.json', content: await packVault() }], '교안 공개: ' + d.title);
       } catch (e) { S.materials = oldM; S.data.privateDecks = oldP; throw e; }
-    }, '공개했습니다. ‘수정’에서 표지와 소개를 채워 주세요.');
+    }, '공유용 교안으로 옮겼습니다.');
     renderDecks();
   }
 });
@@ -607,7 +607,7 @@ function deckForm(kind, idx) {
   const d = isNew ? {} : (kind === 'pub' ? S.materials[idx] : S.data.privateDecks[idx]);
   const f = $('#mform');
   f.innerHTML = '<h2>' + (isNew ? '교안 올리기' : '교안 수정') + '</h2>' +
-    (isNew ? '<div class="seg" style="margin-bottom:16px"><label><input type="radio" name="vis" value="pub" checked><span>홈페이지에 공개<small>교안 메뉴에 카드로 보입니다</small></span></label>' +
+    (isNew ? '<div class="seg" style="margin-bottom:16px"><label><input type="radio" name="vis" value="pub" checked><span>링크로 공유<small>주소를 보낸 사람만 볼 수 있습니다</small></span></label>' +
       '<label><input type="radio" name="vis" value="pri"><span>나만 보기<small>암호화해서 보관, 나만 열 수 있음</small></span></label></div>' : '') +
     '<div class="fgrid">' +
     '<label class="full">교안 제목 * <input name="title" required value="' + esc(d.title) + '"></label>' +
