@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>관리자 | Leader Campus</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--navy:#10284b;--navy-2:#1b3a6b;--blue:#2e5aa8;--sky:#eef3fb;--gold:#c49a4a;--ink:#1d2433;--muted:#5b6474;--line:#e3e7ee;--bg:#f4f6fa;--red:#c0392b;--green:#2f8a5b;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+input,select,textarea{font:inherit;color:inherit;width:100%;border:1px solid #cfd6e2;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:84px;resize:vertical}
+input:focus,select,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,90,168,.12)}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--navy)}
+label small{font-weight:500;color:var(--muted)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.chk input{width:18px;height:18px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:14px;border-radius:999px;padding:8px 15px;white-space:nowrap}
+.btn:hover{background:var(--sky)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover{background:var(--blue)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger{color:var(--red)}
+.btn.danger:hover{background:#fbeceb}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#0b1a36 0%,var(--navy) 50%,var(--blue) 100%)}
+.lcard{width:100%;max-width:430px;background:#fff;border-radius:20px;padding:34px 32px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.lcard .logo{font-weight:800;letter-spacing:.05em;color:var(--navy);font-size:15px}
+.lcard h1{font-size:24px;color:var(--navy);margin:4px 0 6px}
+.lcard p.lead{color:var(--muted);font-size:14px;margin-bottom:22px}
+.lcard form{display:grid;gap:14px}
+.lcard .btn.pri{justify-content:center;padding:12px;font-size:15px}
+.err{color:var(--red);font-size:13.5px;font-weight:600;min-height:1em}
+.info{background:var(--sky);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--navy-2)}
+.linkbtn{background:none;border:0;color:var(--blue);font-weight:600;font-size:13px;text-decoration:underline;justify-self:start}
+details{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+details summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
+
+/* app */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:22px}
+.top .logo{font-weight:800;letter-spacing:.04em;color:var(--navy);font-size:17px;line-height:1.15}
+.top .logo small{display:block;font-size:11px;color:var(--gold);letter-spacing:.1em}
+.tabs{display:flex;gap:4px;flex:1}
+.tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:700;color:var(--muted);font-size:15px}
+.tabs button.on{background:var(--sky);color:var(--navy)}
+.top .right{display:flex;gap:8px}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:6px 0 14px;flex-wrap:wrap}
+.sec-h h2{font-size:21px;color:var(--navy)}
+.sec-h p{font-size:13.5px;color:var(--muted)}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px;vertical-align:2px}
+.b-pub{background:#e5f4ec;color:var(--green)}
+.b-pri{background:#f1ecf9;color:#6b3fa0}
+.st{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
+.st-작성{background:#fff4e0;color:#a86a00}.st-제출{background:#e7efff;color:var(--blue)}.st-확정{background:#e5f4ec;color:var(--green)}.st-미선정{background:#f1f1f1;color:#777}
+.b-cat{background:var(--sky);color:var(--navy-2)}
+.list{display:grid;gap:10px;margin-bottom:36px}
+.item{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.item .th{aspect-ratio:16/9;border-radius:8px;background:#0b1a36 center/cover no-repeat;display:grid;place-items:center;color:#f0d49c;font-size:12px;font-weight:800;text-align:center;padding:6px;overflow:hidden}
+.item h3{font-size:16.5px;color:var(--navy);line-height:1.4}
+.item .m{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}
+.empty{background:#fff;border:1px dashed #cfd6e2;border-radius:var(--r);padding:26px;text-align:center;color:var(--muted);font-size:14px}
+
+/* schedule */
+.sgrid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;position:sticky;top:80px}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal .ch b{font-size:16px;color:var(--navy)}
+.cal .ch button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;font-weight:800;color:var(--navy)}
+.cal table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cal th{font-size:12px;color:var(--muted);padding:4px 0}
+.cal th:first-child,.cal td:first-child .n{color:var(--red)}
+.cal td{padding:2px}
+.cal td button{width:100%;aspect-ratio:1;border:0;background:none;border-radius:8px;display:grid;place-items:center;position:relative;font-size:14px}
+.cal td button:hover{background:var(--sky)}
+.cal td button.today{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.cal td button.has{background:var(--navy);color:#fff;font-weight:800}
+.cal td button.has .n{color:#fff!important}
+.cal td button.sel{outline:2px solid var(--gold)}
+.cal td button i{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.cal .hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.filt{display:flex;gap:6px}
+.filt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;color:var(--muted)}
+.filt button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ev{grid-template-columns:86px 1fr auto}
+.ev .d{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.ev .d b{display:block;font-size:22px;color:var(--navy);line-height:1.1}
+.ev .d span{font-size:12px;font-weight:700;color:var(--blue)}
+.ev.past{opacity:.65}
+.ev .memo{font-size:13px;color:var(--muted);margin-top:4px;white-space:pre-line}
+
+/* settings */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px;align-content:start}
+.card h3{font-size:17px;color:var(--navy)}
+.card p{font-size:13.5px;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(11,26,54,.55);display:grid;place-items:center;padding:20px;z-index:50}
+.mbox{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:26px 26px 22px}
+.mbox h2{font-size:20px;color:var(--navy);margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-weight:700}
+.seg label small{display:block;font-weight:500}
+.seg input{width:16px;height:16px;margin-top:3px;flex:none}
+.seg label:has(input:checked){border-color:var(--navy);background:var(--sky)}
+.cur{font-size:12.5px;color:var(--muted);font-weight:500}
+
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.75);display:grid;place-items:center;z-index:80;font-weight:700;color:var(--navy)}
+.busy div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 26px;box-shadow:0 10px 30px rgba(15,35,71,.12);display:flex;gap:12px;align-items:center}
+.spin{width:20px;height:20px;border:3px solid var(--sky);border-top-color:var(--navy);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14.5px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:92vw;text-align:center}
+.toast.bad{background:var(--red)}
+
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}.cal{position:static}}
+@media(max-width:700px){
+  .top .in{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px}
+  .tabs{order:3;flex-basis:100%;overflow-x:auto}
+  .top .right{margin-left:auto}
+  .item,.ev{grid-template-columns:1fr}
+  .item .th{max-width:200px}
+  .item .acts{justify-content:flex-start;max-width:none}
+  .ev .d{border-right:0;text-align:left;display:flex;gap:10px;align-items:baseline;padding:0}
+  .fgrid{grid-template-columns:1fr}
+  .seg{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 로그인 ===== -->
+<section class="login" id="loginView">
+  <div class="lcard">
+    <div class="logo">LEADER CAMPUS</div>
+    <h1>관리자 로그인</h1>
+    <p class="lead">교안과 강의 일정을 관리하는 정은교 강사 전용 페이지입니다.</p>
+    <form id="loginForm" autocomplete="off">
+      <label id="tokRow">GitHub 토큰
+        <input type="password" id="tok" placeholder="github_pat_로 시작하는 값" spellcheck="false">
+      </label>
+      <label>관리자 비밀번호
+        <input type="password" id="pw" autocomplete="current-password">
+      </label>
+      <div id="setupBox" hidden>
+        <div class="info" style="margin-bottom:12px">처음 설정입니다. 앞으로 쓸 관리자 비밀번호를 한 번 더 입력해 주세요. 이 비밀번호로 비공개 자료가 암호화됩니다. <b>잊어버리면 비공개 자료를 열 수 없습니다.</b></div>
+        <label>비밀번호 확인 <input type="password" id="pw2" autocomplete="new-password"></label>
+      </div>
+      <label class="chk" id="rememberRow"><input type="checkbox" id="remember" checked> 이 기기에서 토큰 기억하기 <small>(비밀번호로 암호화)</small></label>
+      <button class="btn pri" type="submit">로그인</button>
+      <p class="err" id="loginErr"></p>
+      <button type="button" class="linkbtn" id="resetTok" hidden>토큰을 새로 입력하기</button>
+      <details id="howTok">
+        <summary>GitHub 토큰은 어떻게 만드나요?</summary>
+        <ol>
+          <li>GitHub에 로그인한 뒤 <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>로 갑니다.</li>
+          <li><b>Generate new token</b>을 누르고 이름(예: 홈페이지 관리자)과 만료일을 정합니다.</li>
+          <li>Repository access에서 <b>Only select repositories → lecture-overview</b>만 고릅니다.</li>
+          <li>Permissions의 Repository permissions에서 <b>Contents → Read and write</b>로 바꿉니다.</li>
+          <li>만들어진 토큰(github_pat_…)을 복사해 위 칸에 붙여넣습니다.</li>
+        </ol>
+      </details>
+    </form>
+  </div>
+</section>
+
+<!-- ===== 관리 화면 ===== -->
+<div id="appView" hidden>
+  <header class="top"><div class="in">
+    <div class="logo">LEADER CAMPUS<small>ADMIN</small></div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="props" class="on">강의 제안서</button>
+      <button data-tab="decks">강의 교안</button>
+      <button data-tab="sched">강의 일정</button>
+      <button data-tab="settings">설정</button>
+    </nav>
+    <div class="right">
+      <a class="btn sm" href="index.html" target="_blank" rel="noopener">홈페이지 보기 ↗</a>
+      <button class="btn sm" id="lockBtn">🔒 잠금</button>
+    </div>
+  </div></header>
+
+  <main>
+    <!-- 제안서 -->
+    <section id="tab-props">
+      <div class="sec-h">
+        <div><h2>강의 제안서 <span class="badge b-pri">나만 보기 · 암호화 보관</span></h2><p>기관별 맞춤 제안서를 보관하고 진행 상태를 관리합니다. 홈페이지에는 공개되지 않습니다.</p></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="filt" id="pfilt"><button data-f="all" class="on">전체</button><button data-f="작성 중">작성 중</button><button data-f="제출">제출</button><button data-f="확정">확정</button><button data-f="미선정">미선정</button></div>
+          <input id="pq" placeholder="기관·과정 검색" style="width:170px;padding:7px 12px;border-radius:999px">
+          <button class="btn gold" data-add="prop">+ 제안서 올리기</button>
+        </div>
+      </div>
+      <div class="list" id="propList"></div>
+    </section>
+
+    <!-- 교안 -->
+    <section id="tab-decks" hidden>
+      <div class="sec-h">
+        <div><h2>공개 교안 <span class="badge b-pub">홈페이지 교안 메뉴에 보임</span></h2><p>위에 있는 교안이 홈페이지에서도 먼저 보입니다. ▲▼로 순서를 바꿀 수 있습니다.</p></div>
+        <button class="btn gold" data-add="deck">+ 교안 올리기</button>
+      </div>
+      <div class="list" id="pubList"></div>
+      <div class="sec-h">
+        <div><h2>비공개 교안 <span class="badge b-pri">나만 보기 · 암호화 보관</span></h2><p>원본 PPT·준비 중인 교안 등. 관리자 비밀번호 없이는 아무도 열 수 없습니다.</p></div>
+      </div>
+      <div class="list" id="priList"></div>
+    </section>
+
+    <!-- 강의 일정 -->
+    <section id="tab-sched" hidden>
+      <div class="sec-h">
+        <div><h2>강의 일정</h2><p>'홈페이지에 공개'를 켠 일정만 홈페이지 강의 일정 메뉴에 보입니다. 연락처·강사료·메모는 언제나 비공개입니다.</p></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="filt" id="filt"><button data-f="up" class="on">예정</button><button data-f="past">지난 강의</button><button data-f="all">전체</button></div>
+          <button class="btn gold" data-add="event">+ 일정 추가</button>
+        </div>
+      </div>
+      <div class="sgrid">
+        <div class="cal" id="cal"></div>
+        <div class="list" id="evList"></div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="tab-settings" hidden>
+      <div class="sec-h"><div><h2>설정</h2></div></div>
+      <div class="cards">
+        <form class="card" id="pwForm">
+          <h3>관리자 비밀번호 바꾸기</h3>
+          <p>비공개 자료는 새 비밀번호로 다시 잠깁니다. 다른 기기에서도 새 비밀번호로 로그인해야 합니다.</p>
+          <label>지금 비밀번호 <input type="password" id="pwOld" autocomplete="current-password"></label>
+          <label>새 비밀번호 <input type="password" id="pwNew" autocomplete="new-password"></label>
+          <label>새 비밀번호 확인 <input type="password" id="pwNew2" autocomplete="new-password"></label>
+          <button class="btn pri" type="submit">비밀번호 바꾸기</button>
+        </form>
+        <form class="card" id="tokForm">
+          <h3>GitHub 토큰 바꾸기</h3>
+          <p>토큰 만료일이 다가오면 GitHub에서 새 토큰을 만든 뒤 여기에 붙여넣으세요.</p>
+          <label>새 토큰 <input type="password" id="tokNew" spellcheck="false" placeholder="github_pat_…"></label>
+          <button class="btn pri" type="submit">토큰 바꾸기</button>
+        </form>
+        <div class="card">
+          <h3>이 기기 정리</h3>
+          <p>공용 PC에서 작업했다면 이 기기에 저장된 토큰을 지워 주세요. 다음 로그인 때 토큰을 다시 입력해야 합니다.</p>
+          <button class="btn danger" id="forgetBtn">이 기기에서 토큰 지우기</button>
+          <p id="repoInfo"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden><form class="mbox" id="mform" autocomplete="off"></form></div>
+<div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyMsg">저장 중…</span></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+/* ============ 기본 설정 ============ */
+const CFG = { owner: 'eun-kyo', repo: 'lecture-overview', branch: 'main' };
+const R = '/repos/' + CFG.owner + '/' + CFG.repo;
+const LS_KEY = 'lcAdmin.v1';
+const IDLE_MIN = 30;           // 30분 동안 아무 작업이 없으면 자동 잠금
+const MAX_MB = 60;             // 한 번에 올릴 수 있는 파일 크기
+const PAGE_SKIP = /^(index|admin|materials|schedule|programs|instructor_web|deck-.*|pts-shape-teamwork)\.html$/;
+
+const S = { token: null, dek: null, dekRaw: null, vaultMeta: null, data: null, materials: [], pages: [], tab: 'props', filter: 'up', calY: 0, calM: 0, selDay: null };
+
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const te = new TextEncoder(), td = new TextDecoder();
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayStr = () => ymd(new Date());
+const newId = () => ymd(new Date()).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8);
+const extOf = n => { const m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : 'bin'; };
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(b / 1024)) + 'KB';
+
+/* ============ 암호화 (브라우저 안에서만) ============ */
+function b64(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
+function ub64(s) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function passKey(pw, salt) {
+  const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const aesKey = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function enc(key, u8) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, u8));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out;
+}
+async function dec(key, u8) { return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, key, u8.subarray(12))); }
+
+/* ============ GitHub 연결 ============ */
+async function gh(path, opt) {
+  opt = opt || {};
+  const h = { Authorization: 'Bearer ' + S.token, Accept: opt.accept || 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (opt.body) h['Content-Type'] = 'application/json';
+  const r = await fetch('https://api.github.com' + path, { method: opt.method || 'GET', headers: h, cache: 'no-store', body: opt.body ? JSON.stringify(opt.body) : undefined });
+  if (!r.ok) {
+    const e = new Error('GitHub ' + r.status); e.status = r.status;
+    try { e.detail = (await r.json()).message; } catch (_) {}
+    throw e;
+  }
+  if (opt.raw) return r;
+  return r.status === 204 ? null : r.json();
+}
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+async function readRaw(path) {
+  try {
+    const r = await gh(R + '/contents/' + encPath(path) + '?ref=' + CFG.branch, { accept: 'application/vnd.github.raw+json', raw: true });
+    return new Uint8Array(await r.arrayBuffer());
+  } catch (e) { if (e.status === 404) return null; throw e; }
+}
+async function readJSON(path) { const u = await readRaw(path); return u ? JSON.parse(td.decode(u)) : null; }
+
+/* 여러 파일을 한 번에 커밋 (content가 null이면 삭제) */
+async function commit(changes, message) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const ref = await gh(R + '/git/ref/heads/' + CFG.branch);
+    const base = ref.object.sha;
+    const baseCommit = await gh(R + '/git/commits/' + base);
+    const tree = [];
+    for (const c of changes) {
+      if (c.content == null) { tree.push({ path: c.path, mode: '100644', type: 'blob', sha: null }); continue; }
+      const u8 = typeof c.content === 'string' ? te.encode(c.content) : c.content;
+      const blob = await gh(R + '/git/blobs', { method: 'POST', body: { content: b64(u8), encoding: 'base64' } });
+      tree.push({ path: c.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    const t = await gh(R + '/git/trees', { method: 'POST', body: { base_tree: baseCommit.tree.sha, tree } });
+    const nc = await gh(R + '/git/commits', { method: 'POST', body: { message: message + ' (관리자 페이지)', tree: t.sha, parents: [base] } });
+    try { await gh(R + '/git/refs/heads/' + CFG.branch, { method: 'PATCH', body: { sha: nc.sha } }); return; }
+    catch (e) { if (e.status === 422 && attempt === 0) continue; throw e; }
+  }
+}
+
+/* ============ 보관함(vault) ============ */
+async function packVault() {
+  const data = await enc(S.dek, te.encode(JSON.stringify(S.data)));
+  return JSON.stringify({ v: 1, note: '정은교 관리자 페이지의 암호화된 비공개 자료입니다. 관리자 비밀번호 없이는 열 수 없습니다.', salt: S.vaultMeta.salt, wrapped: S.vaultMeta.wrapped, data: b64(data) }, null, 1);
+}
+async function openVault(v, pw) {
+  const k = await passKey(pw, ub64(v.salt));
+  let raw;
+  try { raw = await dec(k, ub64(v.wrapped)); } catch (_) { throw new Error('비밀번호가 맞지 않습니다.'); }
+  S.dekRaw = raw; S.dek = await aesKey(raw); S.vaultMeta = { salt: v.salt, wrapped: v.wrapped };
+  S.data = JSON.parse(td.decode(await dec(S.dek, ub64(v.data))));
+  S.data.schedule = S.data.schedule || []; S.data.privateDecks = S.data.privateDecks || []; S.data.proposals = S.data.proposals || [];
+}
+async function newVault(pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const raw = crypto.getRandomValues(new Uint8Array(32));
+  const k = await passKey(pw, salt);
+  S.dekRaw = raw; S.dek = await aesKey(raw);
+  S.vaultMeta = { salt: b64(salt), wrapped: b64(await enc(k, raw)) };
+  S.data = { schedule: [], privateDecks: [], proposals: [] };
+}
+async function rewrapVault(pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const k = await passKey(pw, salt);
+  S.vaultMeta = { salt: b64(salt), wrapped: b64(await enc(k, S.dekRaw)) };
+}
+
+/* ============ 이 기기에 토큰 저장 (비밀번호로 잠금) ============ */
+function localRec() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (_) { return null; } }
+async function saveLocalToken(token, pw) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const k = await passKey(pw, salt);
+  try { localStorage.setItem(LS_KEY, JSON.stringify({ salt: b64(salt), tok: b64(await enc(k, te.encode(token))) })); } catch (_) {}
+}
+async function loadLocalToken(pw) {
+  const rec = localRec(); if (!rec) return null;
+  const k = await passKey(pw, ub64(rec.salt));
+  try { return td.decode(await dec(k, ub64(rec.tok))); } catch (_) { throw new Error('비밀번호가 맞지 않습니다.'); }
+}
+function forgetLocal() { try { localStorage.removeItem(LS_KEY); } catch (_) {} }
+
+/* ============ 화면 도우미 ============ */
+function busy(msg) { $('#busyMsg').textContent = msg || '저장 중…'; $('#busy').hidden = !msg; }
+let toastT;
+function toast(msg, bad) { const t = $('#toast'); t.textContent = msg; t.className = 'toast' + (bad ? ' bad' : ''); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, bad ? 6000 : 3800); }
+function errMsg(e) {
+  if (e.status === 401) return '토큰이 만료되었거나 올바르지 않습니다. 설정에서 토큰을 바꿔 주세요.';
+  if (e.status === 403) return '토큰에 쓰기 권한이 없습니다(Contents: Read and write 필요). ' + (e.detail || '');
+  if (e.status === 404) return '저장소를 찾을 수 없습니다. 토큰이 lecture-overview 저장소를 고르고 있는지 확인해 주세요.';
+  if (e.status === 413 || e.status === 422) return 'GitHub가 요청을 거절했습니다: ' + (e.detail || e.message);
+  return e.message || String(e);
+}
+async function run(msg, fn, done) {
+  busy(msg);
+  try { await fn(); if (done) toast(done); return true; }
+  catch (e) { console.error(e); toast(errMsg(e), true); return false; }
+  finally { busy(null); }
+}
+const SAVED = '저장했습니다. 홈페이지에는 1~2분 뒤 반영됩니다.';
+
+/* ============ 로그인 ============ */
+function setupLoginView() {
+  const has = !!localRec();
+  $('#tokRow').hidden = has; $('#rememberRow').hidden = has; $('#resetTok').hidden = !has; $('#howTok').hidden = has;
+  $('#setupBox').hidden = true; $('#loginErr').textContent = '';
+  setTimeout(() => (has ? $('#pw') : $('#tok')).focus(), 50);
+}
+$('#resetTok').onclick = () => { if (confirm('이 기기에 저장된 토큰을 지우고 새로 입력할까요?')) { forgetLocal(); setupLoginView(); } };
+
+$('#loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const err = $('#loginErr'); err.textContent = '';
+  const pw = $('#pw').value;
+  if (pw.length < 8) { err.textContent = '관리자 비밀번호는 8자 이상이어야 합니다.'; return; }
+  busy('확인 중…');
+  try {
+    const fromLocal = !!localRec();
+    S.token = fromLocal ? await loadLocalToken(pw) : $('#tok').value.trim();
+    if (!S.token) throw new Error('GitHub 토큰을 입력해 주세요.');
+    const repo = await gh(R);
+    if (repo.permissions && !repo.permissions.push) throw Object.assign(new Error(''), { status: 403 });
+    const v = await readJSON('data/vault.json');
+    if (v) {
+      await openVault(v, pw);
+    } else {
+      if ($('#setupBox').hidden) { $('#setupBox').hidden = false; busy(null); $('#pw2').focus(); return; }
+      if ($('#pw2').value !== pw) throw new Error('두 비밀번호가 서로 다릅니다.');
+      await newVault(pw);
+      await commit([{ path: 'data/vault.json', content: await packVault() }], '관리자 보관함 만들기');
+    }
+    if (!fromLocal && $('#remember').checked) await saveLocalToken(S.token, pw);
+    S.materials = (await readJSON('data/materials.json')) || [];
+    $('#pw').value = ''; $('#pw2').value = ''; $('#tok').value = '';
+    enterApp();
+    loadPages();
+  } catch (e) {
+    S.token = null;
+    err.textContent = e.status ? errMsg(e) : e.message;
+  } finally { busy(null); }
+});
+
+function enterApp() {
+  $('#loginView').hidden = true; $('#appView').hidden = false;
+  const n = new Date(); S.calY = n.getFullYear(); S.calM = n.getMonth();
+  $('#repoInfo').innerHTML = '저장소: <a href="https://github.com/' + CFG.owner + '/' + CFG.repo + '" target="_blank" rel="noopener">' + CFG.owner + '/' + CFG.repo + '</a>';
+  renderAll(); armIdle();
+}
+function lock() { location.reload(); }
+$('#lockBtn').onclick = lock;
+let idleT;
+function armIdle() { clearTimeout(idleT); idleT = setTimeout(lock, IDLE_MIN * 60000); }
+['click', 'keydown', 'mousemove', 'touchstart'].forEach(t => document.addEventListener(t, () => { if (S.dek) armIdle(); }, { passive: true }));
+
+/* 과정(강의개요) 페이지 목록 – 선택 상자용 */
+async function loadPages() {
+  try {
+    const list = await gh(R + '/contents?ref=' + CFG.branch);
+    const files = list.filter(f => f.type === 'file' && /\.html$/.test(f.name) && !PAGE_SKIP.test(f.name)).map(f => f.name);
+    S.pages = files.map(f => ({ file: f, title: f }));
+    await Promise.all(S.pages.map(async p => {
+      try { const h = await (await fetch(p.file, { cache: 'no-store' })).text(); const m = /<title>([^<|·]+)/.exec(h); if (m) p.title = m[1].trim(); } catch (_) {}
+    }));
+    S.pages.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+  } catch (_) {}
+}
+function pageOptions(sel) {
+  return '<option value="">(없음)</option>' + S.pages.map(p => '<option value="' + esc(p.file) + '"' + (p.file === sel ? ' selected' : '') + '>' + esc(p.title) + '</option>').join('') +
+    (sel && !S.pages.some(p => p.file === sel) ? '<option value="' + esc(sel) + '" selected>' + esc(sel) + '</option>' : '');
+}
+
+/* ============ 탭 ============ */
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.tab = b.dataset.tab;
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['props', 'decks', 'sched', 'settings'].forEach(t => $('#tab-' + t).hidden = t !== S.tab);
+});
+function renderAll() { renderProps(); renderDecks(); renderSched(); }
+
+/* ============ 교안 ============ */
+function renderDecks() {
+  const M = S.materials;
+  $('#pubList').innerHTML = M.length ? M.map((d, i) => {
+    const th = d.thumb ? '<div class="th" style="background-image:url(\'' + esc(d.thumb) + '\')"></div>' : '<div class="th">' + esc(extOf(d.file).toUpperCase()) + '</div>';
+    return '<div class="item">' + th + '<div><h3>' + esc(d.title) + '</h3><div class="m">' +
+      (d.category ? '<span class="badge b-cat">' + esc(d.category) + '</span>' : '') + '<span>' + esc(d.file) + '</span>' + (d.date ? '<span>· ' + esc(d.date) + '</span>' : '') + '</div></div>' +
+      '<div class="acts"><button class="btn sm" data-a="up" data-i="' + i + '"' + (i ? '' : ' disabled') + '>▲</button><button class="btn sm" data-a="down" data-i="' + i + '"' + (i < M.length - 1 ? '' : ' disabled') + '>▼</button>' +
+      '<a class="btn sm" href="' + esc(d.file) + '" target="_blank" rel="noopener">보기</a><button class="btn sm" data-a="edit" data-i="' + i + '">수정</button>' +
+      '<button class="btn sm" data-a="hide" data-i="' + i + '">비공개로</button><button class="btn sm danger" data-a="del" data-i="' + i + '">삭제</button></div></div>';
+  }).join('') : '<div class="empty">공개 교안이 없습니다. 오른쪽 위 ‘+ 교안 올리기’로 추가하세요.</div>';
+
+  const P = S.data.privateDecks;
+  $('#priList').innerHTML = P.length ? P.map((d, i) =>
+    '<div class="item"><div class="th">🔒 ' + esc(extOf(d.fileName).toUpperCase()) + '</div><div><h3>' + esc(d.title) + '</h3><div class="m">' +
+    (d.category ? '<span class="badge b-cat">' + esc(d.category) + '</span>' : '') + '<span>' + esc(d.fileName) + ' · ' + fmtSize(d.size || 0) + '</span>' + (d.date ? '<span>· ' + esc(d.date) + '</span>' : '') + '</div>' +
+    (d.desc ? '<div class="m">' + esc(d.desc) + '</div>' : '') + '</div>' +
+    '<div class="acts"><button class="btn sm pri" data-p="open" data-i="' + i + '">열기</button><button class="btn sm" data-p="save" data-i="' + i + '">내려받기</button><button class="btn sm" data-p="edit" data-i="' + i + '">수정</button>' +
+    '<button class="btn sm" data-p="show" data-i="' + i + '">공개로</button><button class="btn sm danger" data-p="del" data-i="' + i + '">삭제</button></div></div>'
+  ).join('') : '<div class="empty">비공개 교안이 없습니다. ‘+ 교안 올리기’에서 ‘나만 보기’를 고르면 여기에 암호화되어 보관됩니다.</div>';
+}
+
+const materialsJSON = () => JSON.stringify(S.materials, null, 2) + '\n';
+const isManaged = p => /^(decks|images\/decks)\//.test(p || '') && !/leader-communication\.jpg$/.test(p);
+
+$('#pubList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const i = +b.dataset.i, M = S.materials, d = M[i];
+  if (b.dataset.a === 'up' || b.dataset.a === 'down') {
+    const j = b.dataset.a === 'up' ? i - 1 : i + 1;
+    const old = M.slice(); [M[i], M[j]] = [M[j], M[i]];
+    if (!await run('순서 저장 중…', () => commit([{ path: 'data/materials.json', content: materialsJSON() }], '교안 순서 변경'), SAVED)) S.materials = old;
+    renderDecks();
+  } else if (b.dataset.a === 'edit') deckForm('pub', i);
+  else if (b.dataset.a === 'del') {
+    if (!confirm('‘' + d.title + '’ 교안을 홈페이지에서 삭제할까요?')) return;
+    const ch = [];
+    if (d.file && (d.managed || isManaged(d.file))) ch.push({ path: d.file, content: null });
+    else if (d.file && confirm('원본 파일(' + d.file + ')도 홈페이지에서 지울까요?\n‘취소’를 누르면 목록에서만 빠지고 파일 주소는 남습니다.')) ch.push({ path: d.file, content: null });
+    if (d.thumb && (d.managed || isManaged(d.thumb))) ch.push({ path: d.thumb, content: null });
+    const old = M.slice(); M.splice(i, 1);
+    ch.push({ path: 'data/materials.json', content: materialsJSON() });
+    if (!await run('삭제 중…', () => commit(ch, '교안 삭제: ' + d.title), '삭제했습니다.')) S.materials = old;
+    renderDecks();
+  } else if (b.dataset.a === 'hide') {
+    if (!confirm('‘' + d.title + '’을(를) 홈페이지에서 내리고 나만 보는 비공개 교안으로 옮길까요?')) return;
+    let removeFile = d.managed || isManaged(d.file);
+    if (!removeFile) removeFile = confirm('원본 파일(' + d.file + ')도 홈페이지에서 지울까요?\n지우지 않으면 주소를 아는 사람은 계속 볼 수 있습니다.');
+    const oldM = M.slice(), oldP = S.data.privateDecks.slice();
+    await run('비공개로 옮기는 중…', async () => {
+      const bytes = await readRaw(d.file);
+      if (!bytes) throw new Error('원본 파일을 찾을 수 없습니다: ' + d.file);
+      const id = newId(), path = 'vault/' + id + '.bin';
+      const name = d.title.replace(/[\\/:*?"<>|]/g, ' ').trim() + '.' + extOf(d.file);
+      S.data.privateDecks.unshift({ id, title: d.title, category: d.category || '', desc: d.desc || '', fileName: name, mime: mimeOf(name), size: bytes.length, path, date: todayStr() });
+      M.splice(i, 1);
+      const ch = [{ path, content: await enc(S.dek, bytes) }, { path: 'data/materials.json', content: materialsJSON() }, { path: 'data/vault.json', content: await packVault() }];
+      if (removeFile) ch.push({ path: d.file, content: null });
+      if (d.thumb && (d.managed || isManaged(d.thumb))) ch.push({ path: d.thumb, content: null });
+      try { await commit(ch, '교안 비공개 전환: ' + d.title); } catch (e) { S.materials = oldM; S.data.privateDecks = oldP; throw e; }
+    }, '비공개 교안으로 옮겼습니다.');
+    renderDecks();
+  }
+});
+
+function mimeOf(n) {
+  return ({ html: 'text/html', htm: 'text/html', pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ppt: 'application/vnd.ms-powerpoint',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', hwp: 'application/x-hwp', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    txt: 'text/plain', md: 'text/plain', zip: 'application/zip' })[extOf(n)] || 'application/octet-stream';
+}
+async function privBytes(d) {
+  const encd = await readRaw(d.path);
+  if (!encd) throw new Error('파일을 찾을 수 없습니다.');
+  return dec(S.dek, encd);
+}
+function download(bytes, name, mime) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+$('#priList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-p]'); if (!b) return;
+  const i = +b.dataset.i, P = S.data.privateDecks, d = P[i];
+  if (b.dataset.p === 'open' || b.dataset.p === 'save') {
+    const opens = b.dataset.p === 'open' && /^(html?|pdf|png|jpe?g|gif|webp|txt|md)$/.test(extOf(d.fileName));
+    const w = opens ? window.open('', '_blank') : null;
+    const ok = await run('파일을 여는 중…', async () => {
+      const bytes = await privBytes(d);
+      if (w) {
+        const url = URL.createObjectURL(new Blob([bytes], { type: d.mime + (/^text\//.test(d.mime) ? ';charset=utf-8' : '') }));
+        w.location.href = url; setTimeout(() => URL.revokeObjectURL(url), 120000);
+      } else download(bytes, d.fileName, d.mime);
+    });
+    if (w && !ok) w.close();
+  } else if (b.dataset.p === 'edit') deckForm('pri', i);
+  else if (b.dataset.p === 'del') {
+    if (!confirm('‘' + d.title + '’ 비공개 교안을 삭제할까요? 되돌릴 수 없습니다.')) return;
+    const old = P.slice(); P.splice(i, 1);
+    if (!await run('삭제 중…', async () => commit([{ path: d.path, content: null }, { path: 'data/vault.json', content: await packVault() }], '비공개 교안 삭제'), '삭제했습니다.')) S.data.privateDecks = old;
+    renderDecks();
+  } else if (b.dataset.p === 'show') {
+    if (!confirm('‘' + d.title + '’을(를) 홈페이지 교안 메뉴에 공개할까요?')) return;
+    const oldM = S.materials.slice(), oldP = P.slice();
+    await run('공개로 옮기는 중…', async () => {
+      const bytes = await privBytes(d);
+      const id = newId(), file = 'decks/' + id + '.' + extOf(d.fileName);
+      S.materials.unshift({ id, category: d.category || '', title: d.title, subtitle: '', desc: d.desc || '', tags: [], file, thumb: '', overview: '', date: todayStr(), managed: true });
+      P.splice(i, 1);
+      try {
+        await commit([{ path: file, content: bytes }, { path: d.path, content: null }, { path: 'data/materials.json', content: materialsJSON() }, { path: 'data/vault.json', content: await packVault() }], '교안 공개: ' + d.title);
+      } catch (e) { S.materials = oldM; S.data.privateDecks = oldP; throw e; }
+    }, '공개했습니다. ‘수정’에서 표지와 소개를 채워 주세요.');
+    renderDecks();
+  }
+});
+
+/* 교안 입력 창 */
+function deckForm(kind, idx) {
+  const isNew = idx == null;
+  const d = isNew ? {} : (kind === 'pub' ? S.materials[idx] : S.data.privateDecks[idx]);
+  const f = $('#mform');
+  f.innerHTML = '<h2>' + (isNew ? '교안 올리기' : '교안 수정') + '</h2>' +
+    (isNew ? '<div class="seg" style="margin-bottom:16px"><label><input type="radio" name="vis" value="pub" checked><span>홈페이지에 공개<small>교안 메뉴에 카드로 보입니다</small></span></label>' +
+      '<label><input type="radio" name="vis" value="pri"><span>나만 보기<small>암호화해서 보관, 나만 열 수 있음</small></span></label></div>' : '') +
+    '<div class="fgrid">' +
+    '<label class="full">교안 제목 * <input name="title" required value="' + esc(d.title) + '"></label>' +
+    '<label>분류 <small>예: 리더십, 소통, AI</small><input name="category" list="cats" value="' + esc(d.category) + '"></label>' +
+    '<label class="pubOnly">부제 <input name="subtitle" value="' + esc(d.subtitle) + '"></label>' +
+    '<label class="full">소개 <textarea name="desc">' + esc(d.desc) + '</textarea></label>' +
+    '<label class="full pubOnly">태그 <small>쉼표로 구분 · 예: 기업 임직원, 90분, 슬라이드 30장</small><input name="tags" value="' + esc((d.tags || []).join(', ')) + '"></label>' +
+    '<label class="full">교안 파일 ' + (isNew ? '*' : '<small>바꿀 때만 고르세요</small>') +
+    '<input type="file" name="file"' + (isNew ? ' required' : '') + '><span class="cur">' + (isNew ? 'HTML 교안, PDF, PPTX 등 · 최대 ' + MAX_MB + 'MB' : '지금 파일: ' + esc(d.file || d.fileName)) + '</span></label>' +
+    '<label class="pubOnly">표지 이미지 <small>선택 · 16:9 권장</small><input type="file" name="thumb" accept="image/*">' + (d.thumb ? '<span class="cur">지금: ' + esc(d.thumb) + '</span>' : '') + '</label>' +
+    '<label class="pubOnly">연결할 강의개요 페이지 <select name="overview">' + pageOptions(d.overview) + '</select></label>' +
+    '</div><datalist id="cats">' + [...new Set(S.materials.concat(S.data.privateDecks).map(x => x.category).filter(Boolean))].map(c => '<option value="' + esc(c) + '">').join('') + '</datalist>' +
+    '<div class="mfoot"><button type="button" class="btn" data-close>취소</button><button class="btn pri" type="submit">' + (isNew ? '올리기' : '저장') + '</button></div>';
+  const sync = () => { const pub = isNew ? f.elements.vis.value === 'pub' : kind === 'pub'; $$('.pubOnly', f).forEach(x => x.hidden = !pub); };
+  if (isNew) $$('input[name=vis]', f).forEach(r => r.onchange = sync);
+  sync(); openModal(async () => {
+    const pub = isNew ? f.elements.vis.value === 'pub' : kind === 'pub';
+    const file = f.elements.file.files[0], thumb = f.elements.thumb.files[0];
+    if (file && file.size > MAX_MB * 1048576) { toast('파일이 ' + MAX_MB + 'MB보다 큽니다. 용량을 줄여서 올려 주세요.', true); return false; }
+    const v = { title: f.elements.title.value.trim(), category: f.elements.category.value.trim(), desc: f.elements.desc.value.trim() };
+    if (!v.title) return false;
+    if (pub) return savePubDeck(isNew ? null : idx, v, { subtitle: f.elements.subtitle.value.trim(), tags: f.elements.tags.value.split(',').map(s => s.trim()).filter(Boolean), overview: f.elements.overview.value }, file, thumb);
+    return savePriDeck(isNew ? null : idx, v, file);
+  });
+}
+
+async function savePubDeck(idx, v, extra, file, thumb) {
+  const old = S.materials.slice();
+  const cur = idx == null ? { id: newId(), date: todayStr(), managed: true } : Object.assign({}, S.materials[idx]);
+  Object.assign(cur, v, extra);
+  const ch = [];
+  if (file) {
+    const path = 'decks/' + cur.id + '.' + extOf(file.name);
+    if (cur.file && cur.file !== path && (cur.managed || isManaged(cur.file))) ch.push({ path: cur.file, content: null });
+    ch.push({ path, content: new Uint8Array(await file.arrayBuffer()) }); cur.file = path;
+  }
+  if (thumb) {
+    const path = 'images/decks/' + cur.id + '.' + extOf(thumb.name);
+    if (cur.thumb && cur.thumb !== path && (cur.managed || isManaged(cur.thumb))) ch.push({ path: cur.thumb, content: null });
+    ch.push({ path, content: new Uint8Array(await thumb.arrayBuffer()) }); cur.thumb = path;
+  }
+  if (idx == null) S.materials.unshift(cur); else S.materials[idx] = cur;
+  ch.push({ path: 'data/materials.json', content: materialsJSON() });
+  const ok = await run(file ? '교안 파일을 올리는 중…' : '저장 중…', () => commit(ch, (idx == null ? '교안 추가: ' : '교안 수정: ') + cur.title), SAVED);
+  if (!ok) S.materials = old;
+  renderDecks(); return ok;
+}
+
+async function savePriDeck(idx, v, file) {
+  const old = S.data.privateDecks.slice();
+  const cur = idx == null ? { id: newId(), date: todayStr() } : Object.assign({}, S.data.privateDecks[idx]);
+  Object.assign(cur, v);
+  const ch = [];
+  if (file) {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    cur.path = cur.path || 'vault/' + cur.id + '.bin';
+    cur.fileName = file.name; cur.mime = file.type || mimeOf(file.name); cur.size = bytes.length;
+    ch.push({ path: cur.path, content: await enc(S.dek, bytes) });
+  }
+  if (idx == null) S.data.privateDecks.unshift(cur); else S.data.privateDecks[idx] = cur;
+  ch.push({ path: 'data/vault.json', content: await packVault() });
+  const ok = await run(file ? '암호화해서 올리는 중…' : '저장 중…', () => commit(ch, idx == null ? '비공개 교안 추가' : '비공개 교안 수정'), '저장했습니다. 나만 볼 수 있게 암호화되어 있습니다.');
+  if (!ok) S.data.privateDecks = old;
+  renderDecks(); return ok;
+}
+
+/* ============ 강의 일정 ============ */
+function publicSchedule() {
+  return JSON.stringify(S.data.schedule.filter(e => e.public).sort((a, b) => a.date < b.date ? -1 : 1).map(e => {
+    const o = { date: e.date };
+    ['endDate', 'time', 'hours', 'title', 'audience', 'place', 'link'].forEach(k => { if (e[k]) o[k] = e[k]; });
+    if (e.showOrg && e.org) o.org = e.org;
+    return o;
+  }), null, 2) + '\n';
+}
+async function saveSchedule(msg, done) {
+  return commit([{ path: 'data/vault.json', content: await packVault() }, { path: 'data/schedule.json', content: publicSchedule() }], msg);
+}
+function evEnd(e) { return e.endDate || e.date; }
+
+function renderSched() {
+  const t = todayStr(), L = S.data.schedule;
+  let list = L.map((e, i) => ({ e, i }));
+  if (S.selDay) list = list.filter(x => x.e.date <= S.selDay && evEnd(x.e) >= S.selDay);
+  else if (S.filter === 'up') list = list.filter(x => evEnd(x.e) >= t);
+  else if (S.filter === 'past') list = list.filter(x => evEnd(x.e) < t);
+  list.sort((a, b) => (S.filter === 'past' && !S.selDay) ? (a.e.date < b.e.date ? 1 : -1) : (a.e.date < b.e.date ? -1 : a.e.date > b.e.date ? 1 : (a.e.time || '') < (b.e.time || '') ? -1 : 1));
+  const head = S.selDay ? '<div class="sec-h" style="margin:0"><p><b>' + S.selDay + '</b> 일정 · <button class="linkbtn" id="clearDay">날짜 선택 풀기</button></p><button class="btn sm" id="addOnDay">+ 이 날짜에 추가</button></div>' : '';
+  $('#evList').innerHTML = head + (list.length ? list.map(({ e, i }) => {
+    const p = e.date.split('-'), dt = new Date(+p[0], p[1] - 1, +p[2]);
+    const meta = [e.time, e.hours, e.org, e.audience, e.place].filter(Boolean).map(esc).join(' · ');
+    return '<div class="item ev' + (evEnd(e) < t ? ' past' : '') + '"><div class="d"><b>' + (+p[1]) + '.' + (+p[2]) + '</b><span>' + p[0] + ' (' + WD[dt.getDay()] + ')' + (e.endDate ? ' ~ ' + e.endDate.slice(5).replace('-', '.') : '') + '</span></div>' +
+      '<div><h3>' + esc(e.title) + ' ' + (e.public ? '<span class="badge b-pub">공개</span>' : '<span class="badge b-pri">비공개</span>') + '</h3>' +
+      (meta ? '<div class="m">' + meta + '</div>' : '') +
+      ((e.contact || e.fee) ? '<div class="m">' + [e.contact ? '담당 ' + esc(e.contact) : '', e.fee ? '강사료 ' + esc(e.fee) : ''].filter(Boolean).join(' · ') + '</div>' : '') +
+      (e.memo ? '<div class="memo">' + esc(e.memo) + '</div>' : '') + '</div>' +
+      '<div class="acts"><button class="btn sm" data-e="edit" data-i="' + i + '">수정</button><button class="btn sm" data-e="dup" data-i="' + i + '">복사</button><button class="btn sm danger" data-e="del" data-i="' + i + '">삭제</button></div></div>';
+  }).join('') : '<div class="empty">' + (S.selDay ? '이 날짜에는 일정이 없습니다.' : S.filter === 'up' ? '예정된 강의가 없습니다. ‘+ 일정 추가’로 등록하세요.' : '일정이 없습니다.') + '</div>');
+  renderCal();
+}
+
+function renderCal() {
+  const y = S.calY, m = S.calM, first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), t = todayStr();
+  const busyDays = {};
+  S.data.schedule.forEach(e => {
+    const s = new Date(e.date + 'T00:00'), en = new Date(evEnd(e) + 'T00:00');
+    for (let d = new Date(s); d <= en && (d - s) < 400 * 864e5; d.setDate(d.getDate() + 1)) busyDays[ymd(d)] = (busyDays[ymd(d)] || 0) + 1;
+  });
+  let h = '<div class="ch"><button data-c="-1" aria-label="이전 달">‹</button><b>' + y + '년 ' + (m + 1) + '월</b><button data-c="1" aria-label="다음 달">›</button></div><table><tr>' + WD.map(w => '<th>' + w + '</th>').join('') + '</tr><tr>';
+  for (let i = 0; i < first.getDay(); i++) h += '<td></td>';
+  for (let d = 1; d <= days; d++) {
+    const ds = y + '-' + pad(m + 1) + '-' + pad(d), wd = (first.getDay() + d - 1) % 7;
+    if (wd === 0 && d > 1) h += '</tr><tr>';
+    const cls = [busyDays[ds] ? 'has' : '', ds === t ? 'today' : '', ds === S.selDay ? 'sel' : ''].filter(Boolean).join(' ');
+    h += '<td><button data-d="' + ds + '" class="' + cls + '" title="' + (busyDays[ds] ? busyDays[ds] + '건' : '') + '"><span class="n">' + d + '</span>' + (busyDays[ds] > 1 ? '<i></i>' : '') + '</button></td>';
+  }
+  h += '</tr></table><p class="hint">날짜를 누르면 그날 일정을 보고, 바로 추가할 수 있습니다.</p>';
+  $('#cal').innerHTML = h;
+}
+$('#cal').addEventListener('click', e => {
+  const c = e.target.closest('button[data-c]');
+  if (c) { S.calM += +c.dataset.c; if (S.calM < 0) { S.calM = 11; S.calY--; } if (S.calM > 11) { S.calM = 0; S.calY++; } renderCal(); return; }
+  const d = e.target.closest('button[data-d]');
+  if (d) { S.selDay = S.selDay === d.dataset.d ? null : d.dataset.d; renderSched(); }
+});
+$('#filt').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.filter = b.dataset.f; S.selDay = null;
+  $$('#filt button').forEach(x => x.classList.toggle('on', x === b)); renderSched();
+});
+$('#evList').addEventListener('click', async e => {
+  if (e.target.id === 'clearDay') { S.selDay = null; renderSched(); return; }
+  if (e.target.id === 'addOnDay') { eventForm(null, { date: S.selDay }); return; }
+  const b = e.target.closest('button[data-e]'); if (!b) return;
+  const i = +b.dataset.i, ev = S.data.schedule[i];
+  if (b.dataset.e === 'edit') eventForm(i);
+  else if (b.dataset.e === 'dup') { const c = Object.assign({}, ev); delete c.id; eventForm(null, c); }
+  else if (b.dataset.e === 'del') {
+    if (!confirm(ev.date + ' ‘' + ev.title + '’ 일정을 삭제할까요?')) return;
+    const old = S.data.schedule.slice(); S.data.schedule.splice(i, 1);
+    if (!await run('삭제 중…', () => saveSchedule('강의 일정 삭제'), '삭제했습니다.')) S.data.schedule = old;
+    renderSched();
+  }
+});
+
+function eventForm(idx, preset) {
+  const isNew = idx == null;
+  const e = isNew ? Object.assign({ public: false, showOrg: false }, preset || {}) : S.data.schedule[idx];
+  const f = $('#mform');
+  const titles = [...new Set(S.data.schedule.map(x => x.title).concat(S.materials.map(x => x.title)).filter(Boolean))];
+  f.innerHTML = '<h2>' + (isNew ? '강의 일정 추가' : '강의 일정 수정') + '</h2><div class="fgrid">' +
+    '<label>강의 날짜 * <input type="date" name="date" required value="' + esc(e.date || '') + '"></label>' +
+    '<label>마지막 날 <small>여러 날 과정일 때만</small><input type="date" name="endDate" value="' + esc(e.endDate || '') + '"></label>' +
+    '<label>시간 <small>예: 09:00~12:00</small><input name="time" value="' + esc(e.time) + '"></label>' +
+    '<label>교육 시간 <small>예: 3시간, 7시간</small><input name="hours" value="' + esc(e.hours) + '"></label>' +
+    '<label class="full">과정명 * <input name="title" list="titles" required value="' + esc(e.title) + '"></label>' +
+    '<label>기관명 <input name="org" value="' + esc(e.org) + '"></label>' +
+    '<label>대상 <small>예: 신임 팀장, 기업 임직원</small><input name="audience" value="' + esc(e.audience) + '"></label>' +
+    '<label>장소·지역 <input name="place" value="' + esc(e.place) + '"></label>' +
+    '<label>과정 페이지 연결 <select name="link">' + pageOptions(e.link) + '</select></label>' +
+    '<label>담당자·연락처 <small>비공개</small><input name="contact" value="' + esc(e.contact) + '"></label>' +
+    '<label>강사료 <small>비공개</small><input name="fee" value="' + esc(e.fee) + '"></label>' +
+    '<label class="full">메모 <small>비공개 · 준비물, 인원, 요청사항 등</small><textarea name="memo">' + esc(e.memo) + '</textarea></label>' +
+    '<div class="full info" style="display:grid;gap:8px"><label class="chk"><input type="checkbox" name="public"' + (e.public ? ' checked' : '') + '> 홈페이지 ‘강의 일정’에 공개</label>' +
+    '<label class="chk"><input type="checkbox" name="showOrg"' + (e.showOrg ? ' checked' : '') + '> 공개할 때 기관명도 보이기 <small>(끄면 날짜·과정명·대상·지역만 보입니다)</small></label></div>' +
+    '</div><datalist id="titles">' + titles.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+    '<div class="mfoot"><button type="button" class="btn" data-close>취소</button><button class="btn pri" type="submit">저장</button></div>';
+  openModal(async () => {
+    const v = { id: e.id || newId() };
+    ['date', 'endDate', 'time', 'hours', 'title', 'org', 'audience', 'place', 'link', 'contact', 'fee', 'memo'].forEach(k => { const x = f.elements[k].value.trim(); if (x) v[k] = x; });
+    v.public = f.elements.public.checked; v.showOrg = f.elements.showOrg.checked;
+    if (v.endDate && v.endDate <= v.date) delete v.endDate;
+    const old = S.data.schedule.slice();
+    if (isNew) S.data.schedule.push(v); else S.data.schedule[idx] = v;
+    const ok = await run('저장 중…', () => saveSchedule((isNew ? '강의 일정 추가: ' : '강의 일정 수정: ') + v.date + (v.public ? '' : ' (비공개)')), v.public ? SAVED : '저장했습니다. (비공개 일정)');
+    if (!ok) S.data.schedule = old;
+    else { const d = new Date(v.date + 'T00:00'); S.calY = d.getFullYear(); S.calM = d.getMonth(); }
+    renderSched(); return ok;
+  });
+}
+
+/* ============ 강의 제안서 (전부 비공개·암호화) ============ */
+const PST = ['작성 중', '제출', '확정', '미선정'];
+S.pf = 'all'; S.pq = '';
+function renderProps() {
+  const q = S.pq.toLowerCase();
+  const list = S.data.proposals.map((d, i) => ({ d, i }))
+    .filter(x => S.pf === 'all' || x.d.status === S.pf)
+    .filter(x => !q || [x.d.title, x.d.org, x.d.course, x.d.memo].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (a.d.date || '') < (b.d.date || '') ? 1 : -1);
+  $('#propList').innerHTML = list.length ? list.map(({ d, i }) =>
+    '<div class="item"><div class="th">📄 ' + (d.fileName ? esc(extOf(d.fileName).toUpperCase()) : '메모') + '</div><div><h3>' + esc(d.title) + ' <span class="st st-' + esc((d.status || '작성 중').split(' ')[0]) + '">' + esc(d.status || '작성 중') + '</span></h3>' +
+    '<div class="m">' + [d.org, d.course, d.date ? '제출 ' + d.date : '', d.lectureDate ? '강의 ' + d.lectureDate : '', d.fileName ? d.fileName + ' · ' + fmtSize(d.size || 0) : ''].filter(Boolean).map(esc).join(' · ') + '</div>' +
+    (d.memo ? '<div class="m" style="white-space:pre-line">' + esc(d.memo) + '</div>' : '') + '</div>' +
+    '<div class="acts">' + (d.path ? '<button class="btn sm pri" data-q="open" data-i="' + i + '">열기</button><button class="btn sm" data-q="save" data-i="' + i + '">내려받기</button>' : '') +
+    '<button class="btn sm" data-q="edit" data-i="' + i + '">수정</button>' + (d.status === '확정' ? '<button class="btn sm" data-q="sched" data-i="' + i + '">일정 등록</button>' : '') +
+    '<button class="btn sm danger" data-q="del" data-i="' + i + '">삭제</button></div></div>'
+  ).join('') : '<div class="empty">' + (S.data.proposals.length ? '조건에 맞는 제안서가 없습니다.' : '보관된 제안서가 없습니다. ‘+ 제안서 올리기’로 추가하세요.') + '</div>';
+}
+$('#pfilt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.pf = b.dataset.f; $$('#pfilt button').forEach(x => x.classList.toggle('on', x === b)); renderProps(); });
+$('#pq').addEventListener('input', e => { S.pq = e.target.value.trim(); renderProps(); });
+$('#propList').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-q]'); if (!b) return;
+  const i = +b.dataset.i, P = S.data.proposals, d = P[i];
+  if (b.dataset.q === 'open' || b.dataset.q === 'save') {
+    const opens = b.dataset.q === 'open' && /^(html?|pdf|png|jpe?g|txt|md)$/.test(extOf(d.fileName));
+    const w = opens ? window.open('', '_blank') : null;
+    const ok = await run('파일을 여는 중…', async () => {
+      const bytes = await privBytes(d);
+      if (w) { const url = URL.createObjectURL(new Blob([bytes], { type: d.mime + (/^text\//.test(d.mime) ? ';charset=utf-8' : '') })); w.location.href = url; setTimeout(() => URL.revokeObjectURL(url), 120000); }
+      else download(bytes, d.fileName, d.mime);
+    });
+    if (w && !ok) w.close();
+  } else if (b.dataset.q === 'edit') propForm(i);
+  else if (b.dataset.q === 'sched') { S.tab = 'sched'; $$('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === 'sched')); ['props', 'decks', 'sched', 'settings'].forEach(t => $('#tab-' + t).hidden = t !== 'sched'); eventForm(null, { date: d.lectureDate || '', title: d.course || d.title, org: d.org || '' }); }
+  else if (b.dataset.q === 'del') {
+    if (!confirm('‘' + d.title + '’ 제안서를 삭제할까요? 되돌릴 수 없습니다.')) return;
+    const old = P.slice(); P.splice(i, 1);
+    const ch = d.path ? [{ path: d.path, content: null }] : [];
+    ch.push({ path: 'data/vault.json', content: await packVault() });
+    if (!await run('삭제 중…', () => commit(ch, '제안서 삭제'), '삭제했습니다.')) S.data.proposals = old;
+    renderProps();
+  }
+});
+function propForm(idx) {
+  const isNew = idx == null, d = isNew ? { status: '작성 중', date: todayStr() } : S.data.proposals[idx];
+  const f = $('#mform');
+  const courses = [...new Set(S.pages.map(p => p.title).concat(S.materials.map(x => x.title), S.data.proposals.map(x => x.course)).filter(Boolean))];
+  f.innerHTML = '<h2>' + (isNew ? '제안서 올리기' : '제안서 수정') + '</h2><div class="info" style="margin-bottom:14px">제안서는 홈페이지에 공개되지 않고, 관리자 비밀번호로 암호화되어 보관됩니다.</div><div class="fgrid">' +
+    '<label class="full">제안서 제목 * <input name="title" required value="' + esc(d.title) + '"></label>' +
+    '<label>제안 기관 <input name="org" value="' + esc(d.org) + '"></label>' +
+    '<label>관련 과정 <input name="course" list="courses" value="' + esc(d.course) + '"></label>' +
+    '<label>제출일 <input type="date" name="date" value="' + esc(d.date || '') + '"></label>' +
+    '<label>진행 상태 <select name="status">' + PST.map(x => '<option' + (x === (d.status || '작성 중') ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></label>' +
+    '<label>희망 강의일 <small>확정되면 ‘일정 등록’으로 바로 넘깁니다</small><input type="date" name="lectureDate" value="' + esc(d.lectureDate || '') + '"></label>' +
+    '<label>담당자·연락처 <input name="contact" value="' + esc(d.contact) + '"></label>' +
+    '<label class="full">제안서 파일 <small>' + (isNew ? 'PPTX, PDF, HWP, DOCX 등 · 최대 ' + MAX_MB + 'MB' : '바꿀 때만 고르세요') + '</small><input type="file" name="file">' + (d.fileName ? '<span class="cur">지금 파일: ' + esc(d.fileName) + '</span>' : '') + '</label>' +
+    '<label class="full">메모 <small>제안 금액, 교육 인원, 피드백 등</small><textarea name="memo">' + esc(d.memo) + '</textarea></label>' +
+    '</div><datalist id="courses">' + courses.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>' +
+    '<div class="mfoot"><button type="button" class="btn" data-close>취소</button><button class="btn pri" type="submit">' + (isNew ? '올리기' : '저장') + '</button></div>';
+  openModal(async () => {
+    const file = f.elements.file.files[0];
+    if (file && file.size > MAX_MB * 1048576) { toast('파일이 ' + MAX_MB + 'MB보다 큽니다.', true); return false; }
+    const old = S.data.proposals.slice();
+    const cur = Object.assign({ id: newId() }, isNew ? {} : d);
+    ['title', 'org', 'course', 'date', 'status', 'lectureDate', 'contact', 'memo'].forEach(k => { cur[k] = f.elements[k].value.trim(); });
+    if (!cur.title) return false;
+    const ch = [];
+    if (file) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      cur.path = cur.path || 'vault/' + cur.id + '.bin'; cur.fileName = file.name; cur.mime = file.type || mimeOf(file.name); cur.size = bytes.length;
+      ch.push({ path: cur.path, content: await enc(S.dek, bytes) });
+    }
+    if (isNew) S.data.proposals.push(cur); else S.data.proposals[idx] = cur;
+    ch.push({ path: 'data/vault.json', content: await packVault() });
+    const ok = await run(file ? '암호화해서 올리는 중…' : '저장 중…', () => commit(ch, isNew ? '제안서 추가' : '제안서 수정'), '저장했습니다. 나만 볼 수 있게 암호화되어 있습니다.');
+    if (!ok) S.data.proposals = old;
+    renderProps(); return ok;
+  });
+}
+
+/* ============ 모달 ============ */
+let modalSubmit = null;
+function openModal(onSubmit) { modalSubmit = onSubmit; $('#modal').hidden = false; const x = $('#mform input:not([type=radio]):not([type=hidden])'); if (x) x.focus(); }
+function closeModal() { $('#modal').hidden = true; $('#mform').innerHTML = ''; modalSubmit = null; }
+$('#mform').addEventListener('submit', async e => { e.preventDefault(); if (modalSubmit && await modalSubmit() !== false) closeModal(); });
+$('#mform').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden && $('#busy').hidden) closeModal(); });
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (!a) return;
+  if (a.dataset.add === 'prop') propForm(null); else if (a.dataset.add === 'deck') deckForm('pub', null); else eventForm(null, S.selDay ? { date: S.selDay } : null);
+});
+
+/* ============ 설정 ============ */
+$('#pwForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const o = $('#pwOld').value, n = $('#pwNew').value, n2 = $('#pwNew2').value;
+  if (n.length < 8) return toast('새 비밀번호는 8자 이상이어야 합니다.', true);
+  if (n !== n2) return toast('새 비밀번호 두 칸이 서로 다릅니다.', true);
+  busy('확인 중…');
+  try { await passKey(o, ub64(S.vaultMeta.salt)).then(k => dec(k, ub64(S.vaultMeta.wrapped))); }
+  catch (_) { busy(null); return toast('지금 비밀번호가 맞지 않습니다.', true); }
+  busy(null);
+  const oldMeta = S.vaultMeta;
+  const ok = await run('비밀번호를 바꾸는 중…', async () => {
+    await rewrapVault(n);
+    try { await commit([{ path: 'data/vault.json', content: await packVault() }], '관리자 비밀번호 변경'); }
+    catch (err) { S.vaultMeta = oldMeta; throw err; }
+    if (localRec()) await saveLocalToken(S.token, n);
+  }, '비밀번호를 바꿨습니다.');
+  if (ok) e.target.reset();
+});
+$('#tokForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('#tokNew').value.trim(); if (!t) return;
+  const pw = prompt('관리자 비밀번호를 입력해 주세요 (새 토큰을 이 기기에 잠가 둡니다).');
+  if (!pw) return;
+  try { await passKey(pw, ub64(S.vaultMeta.salt)).then(k => dec(k, ub64(S.vaultMeta.wrapped))); }
+  catch (_) { return toast('비밀번호가 맞지 않습니다.', true); }
+  const old = S.token; S.token = t;
+  const ok = await run('새 토큰 확인 중…', async () => {
+    try { const r = await gh(R); if (r.permissions && !r.permissions.push) throw Object.assign(new Error(''), { status: 403 }); }
+    catch (err) { S.token = old; throw err; }
+    await saveLocalToken(t, pw);
+  }, '토큰을 바꿨습니다.');
+  if (ok) e.target.reset();
+});
+$('#forgetBtn').onclick = () => { if (confirm('이 기기에 저장된 토큰을 지우고 잠글까요?')) { forgetLocal(); lock(); } };
+
+/* 시작 */
+if (!window.crypto || !crypto.subtle) { $('#loginErr').textContent = '이 브라우저에서는 관리자 페이지를 쓸 수 없습니다. 최신 크롬·엣지·사파리를 써 주세요.'; }
+setupLoginView();
+</script>
+</body>
+</html>

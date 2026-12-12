@@ -29,6 +29,7 @@
 .deck .acts .go{background:var(--navy);color:#fff}
 .deck .acts .go:hover{background:var(--blue)}
 .deck .acts .ov{border:1px solid var(--line);color:var(--navy)}
+.deck .thumb.noimg{display:grid;place-items:center;color:#f0d49c;font-size:22px;font-weight:800;padding:20px;text-align:center;line-height:1.4}
 .howto{background:var(--sky);border-radius:var(--radius);padding:20px 24px;margin-top:-30px;margin-bottom:70px;font-size:14.5px;color:var(--navy-2);line-height:1.8}
 .howto b{color:var(--navy)}
 @media(max-width:560px){.decks{grid-template-columns:1fr}}
@@ -39,7 +40,7 @@
   <div class="wrap nav">
     <a href="index.html" class="logo">LEADER CAMPUS<small>정은교 · 조직 소통·리더십 전문강사</small></a>
     <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
-    <ul class="menu" id="menu"><li><a href="index.html#fields">강의 분야</a></li><li><a href="programs.html">전체 교육과정</a></li><li><a href="materials.html" class="on">교안</a></li><li><a href="index.html#record">출강·후기</a></li><li><a href="instructor_web.html">강사 소개</a></li><li><a href="index.html#contact" class="cta">교육 문의</a></li></ul>
+    <ul class="menu" id="menu"><li><a href="index.html#fields">강의 분야</a></li><li><a href="programs.html">전체 교육과정</a></li><li><a href="materials.html" class="on">교안</a></li><li><a href="schedule.html">강의 일정</a></li><li><a href="index.html#record">출강·후기</a></li><li><a href="instructor_web.html">강사 소개</a></li><li><a href="index.html#contact" class="cta">교육 문의</a></li></ul>
   </div>
 </header>
 <section class="c-hero">
@@ -50,31 +51,44 @@
   </div>
 </section>
 <main class="wrap">
-  <div class="decks">
-    <article class="deck">
-      <a class="thumb" href="deck-leader-communication.html"><img src="images/decks/leader-communication.jpg" alt="단호함과 존중 사이, 좋은 리더의 대화법 교안 표지" loading="lazy"><span class="play">▶ 교안 보기</span></a>
-      <div class="body">
-        <div class="no">DECK 01 · 리더십</div>
-        <h3>단호함과 존중 사이, 좋은 리더의 대화법</h3>
-        <div class="sub">일은 제대로 하게 하면서 사람을 존중하는 리더의 소통법</div>
-        <p>기준은 선명하게, 업무와 사람은 분리해서, 말하게 하되 책임은 리더가. 세 가지 소통 기술을 현장 사례 4가지와 Before/After 문장으로 연습하는 교안입니다.</p>
-        <div class="meta"><span>강화군시설관리공단</span><span>리더 소통 교육</span><span>90분</span><span>슬라이드 30장</span></div>
-        <div class="acts"><a class="go" href="deck-leader-communication.html">교안 보기 →</a><a class="ov" href="leader-communication.html">강의개요 보기</a></div>
-      </div>
-    </article>
+  <div class="decks" id="decks">
+    <p class="empty" style="grid-column:1/-1;color:var(--muted)">교안을 불러오는 중입니다…</p>
   </div>
   <div class="howto"><b>교안 보는 방법</b> · ← → 키나 마우스 휠로 슬라이드를 넘기고, ↑ ↓ 키나 오른쪽 위 메뉴로 글자 크기를 바꿉니다. 오른쪽 위 🎨 메뉴에서 전체 색감을 고를 수 있고, 화면 아래로 마우스를 가져가면 모듈별로 이동할 수 있습니다. 리더 문장 옆의 📋 버튼을 누르면 문장이 복사됩니다.</div>
 </main>
 <footer class="site-footer">
   <div class="wrap foot">
     <div><b>LEADER CAMPUS</b><p>대표 정은교 · souveraine@naver.com · 010-5294-6207</p><p>© 2026 Leader Campus. All rights reserved.</p></div>
-    <nav><a href="index.html">홈</a><a href="programs.html">전체 교육과정</a><a href="materials.html">교안</a><a href="instructor_web.html">강사 프로필</a><a href="index.html#contact">교육 문의</a></nav>
+    <nav><a href="index.html">홈</a><a href="programs.html">전체 교육과정</a><a href="materials.html">교안</a><a href="schedule.html">강의 일정</a><a href="instructor_web.html">강사 프로필</a><a href="index.html#contact">교육 문의</a></nav>
   </div>
 </footer>
 <script>
 (function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
 b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
 m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
+<script>
+(function(){
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var box=document.getElementById('decks');
+fetch('data/materials.json?v='+Date.now()).then(function(r){return r.json();}).then(function(list){
+  if(!list.length){box.innerHTML='<p style="grid-column:1/-1;color:var(--muted)">곧 교안이 공개됩니다.</p>';return;}
+  box.innerHTML=list.map(function(d,i){
+    var no='DECK '+String(i+1).padStart(2,'0')+(d.category?' · '+esc(d.category):'');
+    var ext=(d.file||'').split('.').pop().toLowerCase();
+    var label=ext==='html'?'교안 보기':(ext==='pdf'?'PDF 보기':'파일 받기');
+    var thumb=d.thumb?'<img src="'+esc(d.thumb)+'" alt="'+esc(d.title)+' 교안 표지" loading="lazy">':'';
+    return '<article class="deck">'+
+      '<a class="thumb'+(d.thumb?'':' noimg')+'" href="'+esc(d.file)+'" target="'+(ext==='html'?'_self':'_blank')+'">'+(thumb||esc(d.title))+'<span class="play">▶ '+label+'</span></a>'+
+      '<div class="body"><div class="no">'+no+'</div><h3>'+esc(d.title)+'</h3>'+
+      (d.subtitle?'<div class="sub">'+esc(d.subtitle)+'</div>':'')+
+      '<p>'+esc(d.desc)+'</p>'+
+      ((d.tags&&d.tags.length)?'<div class="meta">'+d.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>':'<div style="height:14px"></div>')+
+      '<div class="acts"><a class="go" href="'+esc(d.file)+'" target="'+(ext==='html'?'_self':'_blank')+'">'+label+' →</a>'+
+      (d.overview?'<a class="ov" href="'+esc(d.overview)+'">강의개요 보기</a>':'')+'</div></div></article>';
+  }).join('');
+}).catch(function(){box.innerHTML='<p style="grid-column:1/-1;color:var(--muted)">교안 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';});
+})();
 </script>
 </body>
 </html>

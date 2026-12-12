@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 일정 | Leader Campus 정은교</title>
+<meta name="description" content="정은교 강사의 예정된 강의와 최근 출강 일정입니다">
+<meta property="og:title" content="강의 일정 | Leader Campus">
+<meta property="og:description" content="정은교 강사의 예정된 강의와 최근 출강 일정입니다">
+<meta property="og:image" content="https://leadercampus.co.kr/images/profile.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sch{padding:48px 0 80px}
+.sch h2{font-size:21px;color:var(--navy);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.sch h2 small{font-size:13px;font-weight:700;color:var(--muted)}
+.sch-list{display:grid;gap:12px;margin-bottom:48px}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+.row .d{text-align:center;border-right:1px solid var(--line);padding-right:18px}
+.row .d b{display:block;font-size:26px;line-height:1.1;color:var(--navy);font-weight:800}
+.row .d span{font-size:13px;font-weight:700;color:var(--blue)}
+.row h3{font-size:18px;color:var(--navy);line-height:1.45}
+.row .info{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.row .info span{font-size:12.5px;font-weight:700;background:var(--sky);color:var(--navy-2);padding:4px 11px;border-radius:999px}
+.row .go{font-weight:700;font-size:14px;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.row .go:hover{background:var(--sky)}
+.row.past{opacity:.72}
+.row.past .d b{color:var(--muted)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:28px;color:var(--muted);text-align:center}
+.note{background:var(--sky);border-radius:var(--radius);padding:20px 24px;font-size:14.5px;color:var(--navy-2)}
+.note a{font-weight:800;color:var(--navy);text-decoration:underline}
+@media(max-width:640px){.row{grid-template-columns:80px 1fr;gap:14px;padding:16px}.row .d{padding-right:12px}.row .d b{font-size:21px}.row .go{grid-column:1/-1;text-align:center}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">LEADER CAMPUS<small>정은교 · 조직 소통·리더십 전문강사</small></a>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu"><li><a href="index.html#fields">강의 분야</a></li><li><a href="programs.html">전체 교육과정</a></li><li><a href="materials.html">교안</a></li><li><a href="schedule.html" class="on">강의 일정</a></li><li><a href="index.html#record">출강·후기</a></li><li><a href="instructor_web.html">강사 소개</a></li><li><a href="index.html#contact" class="cta">교육 문의</a></li></ul>
+  </div>
+</header>
+<section class="c-hero">
+  <div class="wrap">
+    <div class="kicker">LECTURE SCHEDULE</div>
+    <h1>강의 일정</h1>
+    <p>예정된 강의와 최근 출강 일정입니다. 같은 과정을 우리 조직에 맞춰 진행하고 싶으시면 언제든 문의해 주세요.</p>
+  </div>
+</section>
+<main class="wrap sch">
+  <h2>예정된 강의 <small id="upCount"></small></h2>
+  <div class="sch-list" id="upcoming"><div class="empty">일정을 불러오는 중입니다…</div></div>
+  <h2>최근 출강</h2>
+  <div class="sch-list" id="past"><div class="empty">일정을 불러오는 중입니다…</div></div>
+  <div class="note">강의 일정은 기관 사정에 따라 일부만 공개합니다. 교육 일정 문의는 <a href="index.html#contact">교육 문의</a> 또는 souveraine@naver.com으로 보내 주세요.</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><b>LEADER CAMPUS</b><p>대표 정은교 · souveraine@naver.com · 010-5294-6207</p><p>© 2026 Leader Campus. All rights reserved.</p></div>
+    <nav><a href="index.html">홈</a><a href="programs.html">전체 교육과정</a><a href="materials.html">교안</a><a href="schedule.html">강의 일정</a><a href="instructor_web.html">강사 프로필</a><a href="index.html#contact">교육 문의</a></nav>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+(function(){
+var W=['일','월','화','수','목','금','토'];
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function row(e,past){
+  var p=e.date.split('-'),dt=new Date(+p[0],p[1]-1,+p[2]);
+  var day=(+p[1])+'.'+(+p[2]);
+  var info=[];
+  if(e.time)info.push(e.time);
+  if(e.hours)info.push(e.hours);
+  if(e.audience)info.push(e.audience);
+  if(e.place)info.push(e.place);
+  if(e.org)info.push(e.org);
+  return '<div class="row'+(past?' past':'')+'"><div class="d"><b>'+day+'</b><span>'+p[0]+' ('+W[dt.getDay()]+')</span></div>'+
+    '<div><h3>'+esc(e.title)+'</h3>'+(info.length?'<div class="info">'+info.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</div>':'')+'</div>'+
+    (e.link?'<a class="go" href="'+esc(e.link)+'">과정 보기 →</a>':'<span></span>')+'</div>';
+}
+fetch('data/schedule.json?v='+Date.now()).then(function(r){return r.json();}).then(function(list){
+  var t=today();
+  var up=list.filter(function(e){return (e.endDate||e.date)>=t;}).sort(function(a,b){return a.date<b.date?-1:1;});
+  var past=list.filter(function(e){return (e.endDate||e.date)<t;}).sort(function(a,b){return a.date<b.date?1:-1;}).slice(0,12);
+  document.getElementById('upCount').textContent=up.length?up.length+'건':'';
+  document.getElementById('upcoming').innerHTML=up.length?up.map(function(e){return row(e,false);}).join(''):'<div class="empty">공개된 예정 강의가 없습니다.</div>';
+  document.getElementById('past').innerHTML=past.length?past.map(function(e){return row(e,true);}).join(''):'<div class="empty">공개된 출강 기록이 없습니다.</div>';
+}).catch(function(){document.getElementById('upcoming').innerHTML='<div class="empty">일정을 불러오지 못했습니다.</div>';document.getElementById('past').innerHTML='';});
+})();
+</script>
+</body>
+</html>
