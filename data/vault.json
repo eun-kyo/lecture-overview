@@ -1,0 +1,8 @@
+{
+ "v": 1,
+ "note": "정은교 관리자 페이지의 암호화된 자료입니다. 관리자 비밀번호 없이는 열 수 없습니다.",
+ "salt": "MtaVPv9NmNiGWUhuO0PSBQ==",
+ "wrapped": "/bz9jlcqgeBFdOn0Ur42NSM1mXwLEfU20EGe4lmhsf5SjEl4071L++O2u4LFHZsNlcssMyUfU8Tk0DMF",
+ "tok": "08DHj+7Ce44FpLoNoBqsfOFh/oxYySTdCnBSLUNfeDIHe1cyFDJTxtyH+Y/VLWzNZuqkFobt6JcKSp0hewzkD15mVhyHe+lpErVu7TuEeikXuxtPyTxngBbl6sUdB3Q2iJiyPCMZ3gBy21+A8R/y87wj/ktcWQLpEA==",
+ "data": "tMLWTwwJLHPlkFZJh9EolquS1IlZ17y3Yd4XJ3wq2Oenxfk1ZsAFsndnB0gLCB/jQpdSOHUIkjixUKbAH+FQxM4iVDZjW8yCKvDPsg=="
+}
