@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교안 | Leader Campus 정은교</title>
+<meta name="description" content="정은교 강사가 실제 강의에서 사용한 교안을 브라우저에서 바로 넘겨볼 수 있습니다">
+<meta property="og:title" content="교안 | Leader Campus">
+<meta property="og:description" content="정은교 강사가 실제 강의에서 사용한 교안을 브라우저에서 바로 넘겨볼 수 있습니다">
+<meta property="og:image" content="https://leadercampus.co.kr/images/profile.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px;padding:48px 0 70px}
+.deck{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.deck:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,35,71,.1);border-color:#c9d6ec}
+.deck .thumb{display:block;aspect-ratio:16/9;background:#0b1a36;position:relative}
+.deck .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.deck .thumb .play{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.92);color:var(--navy);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px}
+.deck .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.deck .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+.deck h3{font-size:21px;line-height:1.4;color:var(--navy);margin:6px 0 4px}
+.deck .sub{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:10px}
+.deck p{font-size:14.5px;color:var(--muted);flex:1}
+.deck .meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.deck .meta span{font-size:12.5px;font-weight:700;background:var(--sky);color:var(--navy-2);padding:4px 11px;border-radius:999px}
+.deck .acts{display:flex;gap:10px;flex-wrap:wrap}
+.deck .acts a{font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px}
+.deck .acts .go{background:var(--navy);color:#fff}
+.deck .acts .go:hover{background:var(--blue)}
+.deck .acts .ov{border:1px solid var(--line);color:var(--navy)}
+.howto{background:var(--sky);border-radius:var(--radius);padding:20px 24px;margin-top:-30px;margin-bottom:70px;font-size:14.5px;color:var(--navy-2);line-height:1.8}
+.howto b{color:var(--navy)}
+@media(max-width:560px){.decks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo">LEADER CAMPUS<small>정은교 · 조직 소통·리더십 전문강사</small></a>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="menu" id="menu"><li><a href="index.html#fields">강의 분야</a></li><li><a href="programs.html">전체 교육과정</a></li><li><a href="materials.html" class="on">교안</a></li><li><a href="index.html#record">출강·후기</a></li><li><a href="instructor_web.html">강사 소개</a></li><li><a href="index.html#contact" class="cta">교육 문의</a></li></ul>
+  </div>
+</header>
+<section class="c-hero">
+  <div class="wrap">
+    <div class="kicker">LECTURE DECKS</div>
+    <h1>교안</h1>
+    <p>실제 강의 현장에서 사용한 교안입니다. 브라우저에서 슬라이드를 바로 넘겨 보실 수 있습니다.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="decks">
+    <article class="deck">
+      <a class="thumb" href="deck-leader-communication.html"><img src="images/decks/leader-communication.jpg" alt="단호함과 존중 사이, 좋은 리더의 대화법 교안 표지" loading="lazy"><span class="play">▶ 교안 보기</span></a>
+      <div class="body">
+        <div class="no">DECK 01 · 리더십</div>
+        <h3>단호함과 존중 사이, 좋은 리더의 대화법</h3>
+        <div class="sub">일은 제대로 하게 하면서 사람을 존중하는 리더의 소통법</div>
+        <p>기준은 선명하게, 업무와 사람은 분리해서, 말하게 하되 책임은 리더가. 세 가지 소통 기술을 현장 사례 4가지와 Before/After 문장으로 연습하는 교안입니다.</p>
+        <div class="meta"><span>강화군시설관리공단</span><span>리더 소통 교육</span><span>90분</span><span>슬라이드 30장</span></div>
+        <div class="acts"><a class="go" href="deck-leader-communication.html">교안 보기 →</a><a class="ov" href="leader-communication.html">강의개요 보기</a></div>
+      </div>
+    </article>
+  </div>
+  <div class="howto"><b>교안 보는 방법</b> · ← → 키나 마우스 휠로 슬라이드를 넘기고, ↑ ↓ 키나 오른쪽 위 메뉴로 글자 크기를 바꿉니다. 오른쪽 위 🎨 메뉴에서 전체 색감을 고를 수 있고, 화면 아래로 마우스를 가져가면 모듈별로 이동할 수 있습니다. 리더 문장 옆의 📋 버튼을 누르면 문장이 복사됩니다.</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div><b>LEADER CAMPUS</b><p>대표 정은교 · souveraine@naver.com · 010-5294-6207</p><p>© 2026 Leader Campus. All rights reserved.</p></div>
+    <nav><a href="index.html">홈</a><a href="programs.html">전체 교육과정</a><a href="materials.html">교안</a><a href="instructor_web.html">강사 프로필</a><a href="index.html#contact">교육 문의</a></nav>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
+</body>
+</html>
