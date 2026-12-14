@@ -287,3 +287,6 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 @media (max-width:960px){.xp{grid-template-columns:1fr;gap:20px}.x-why{grid-template-columns:1fr}.fc-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.xp{padding:24px 20px}.xp h3{font-size:22px}.feat-cat{padding:28px 20px}.fc-grid{grid-template-columns:1fr}}
 @media print{.x-why{margin-top:12px}.xp{break-inside:avoid;border-left-width:3px}}
+.xmore{display:inline-block;margin-top:14px;font-weight:800;font-size:15px;color:#fff;background:var(--navy);border-radius:999px;padding:10px 20px;transition:.2s}
+.xmore:hover{background:var(--blue)}
+.c-hero .kicker .nnew{vertical-align:1px}
