@@ -235,3 +235,55 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 @media (min-width:861px){.about-two{grid-template-columns:.62fr 1.38fr;gap:40px}}
 @media (min-width:861px){.two.ph{grid-template-columns:.78fr 1.22fr;align-items:center}.ph .philo-img{aspect-ratio:4/3.4}}
 .nw{white-space:nowrap}
+
+/* ===== AI 시대 특별기획 (ai-era.html, programs.html) ===== */
+.nnew{display:inline-block;margin-left:5px;font-size:10px;font-weight:800;letter-spacing:.04em;background:#d9534f;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
+.x-hero{position:relative;overflow:hidden;padding:64px 0 88px}
+.x-hero::after{content:"";position:absolute;right:-140px;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,74,.28),transparent 65%)}
+.x-hero .wrap{position:relative;z-index:1}
+.x-hero .kicker{color:#f0d49c}
+.x-hero p b{color:#fff}
+.x-why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-44px;margin-bottom:18px;position:relative;z-index:2}
+.x-why>div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:20px 22px;box-shadow:0 10px 28px rgba(15,35,71,.08)}
+.x-why b{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+.x-why strong{display:block;font-size:18px;color:var(--navy);margin:2px 0 6px}
+.x-why p{font-size:14.5px;color:var(--muted)}
+.xp{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--radius);padding:32px;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;margin-bottom:20px;scroll-margin-top:130px}
+.xp .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.1em}
+.xbadge{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.02em;background:var(--navy);color:#fff;border-radius:999px;padding:2px 9px;vertical-align:1px}
+.xp h3{font-size:25px;line-height:1.38;color:var(--navy);margin:6px 0 6px;letter-spacing:-.02em}
+.xp .sub{font-size:15.5px;font-weight:700;color:var(--blue);margin-bottom:12px}
+.xp .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.xp .meta span{font-size:12.5px;font-weight:700;background:var(--sky);color:var(--navy-2);padding:4px 11px;border-radius:999px}
+.xwhy{background:#fbf6ec;border-radius:12px;padding:14px 16px;font-size:15px;color:#5a4a2c;line-height:1.65}
+.xr h4{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.04em;margin-bottom:10px}
+.xsteps{list-style:none;counter-reset:s;display:grid;gap:9px}
+.xsteps li{counter-increment:s;position:relative;padding:10px 12px 10px 44px;background:var(--bg);border-radius:10px;font-size:14.5px;color:var(--muted)}
+.xsteps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.xsteps b{color:var(--navy);margin-right:6px}
+.xout{margin-top:12px;font-size:14.5px;font-weight:700;color:var(--navy);border:1.5px dashed var(--gold);border-radius:10px;padding:10px 14px}
+.xout span{display:inline-block;background:var(--gold);color:#fff;font-size:12px;border-radius:999px;padding:1px 9px;margin-right:8px}
+.xlink{display:block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px;transition:.2s}
+.xlink:hover{border-color:var(--gold);background:#fff;box-shadow:0 8px 22px rgba(15,35,71,.08)}
+.xlink b{display:block;font-size:17px;color:var(--navy)}
+.xlink span{display:block;font-size:14px;color:var(--muted);margin:4px 0 6px}
+.xlink em{font-style:normal;font-weight:700;font-size:14px;color:var(--blue)}
+/* programs.html 상단 특별기획 띠 */
+.catnav a.hot{background:var(--gold);border-color:var(--gold);color:#fff}
+.catnav a.hot em{color:#fff}
+.feat-cat{margin-top:40px;background:linear-gradient(135deg,#0b1a36 0%,var(--navy) 60%,#24406f 100%);border-radius:24px;padding:38px 36px;color:#fff;position:relative;overflow:hidden;scroll-margin-top:130px}
+.feat-cat::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,74,.25),transparent 65%)}
+.feat-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.feat-head .eyebrow{color:#f0d49c}
+.feat-head h2{font-size:28px;line-height:1.3;margin:4px 0 4px}
+.feat-head p{color:#c9d8f2;font-size:15px;max-width:640px}
+.fc-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fc{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px;transition:.2s}
+.fc:hover{background:rgba(255,255,255,.13);border-color:#f0d49c;transform:translateY(-3px)}
+.fc .t{font-size:11.5px;font-weight:800;color:#f0d49c;letter-spacing:.08em}
+.fc h3{font-size:16.5px;line-height:1.4;margin:4px 0 6px}
+.fc p{font-size:13.5px;color:#c9d8f2;flex:1}
+.fc small{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:#fff;opacity:.8}
+@media (max-width:960px){.xp{grid-template-columns:1fr;gap:20px}.x-why{grid-template-columns:1fr}.fc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.xp{padding:24px 20px}.xp h3{font-size:22px}.feat-cat{padding:28px 20px}.fc-grid{grid-template-columns:1fr}}
+@media print{.x-why{margin-top:12px}.xp{break-inside:avoid;border-left-width:3px}}

@@ -271,7 +271,7 @@ const CFG = { owner: 'eun-kyo', repo: 'lecture-overview', branch: 'main' };
 const R = '/repos/' + CFG.owner + '/' + CFG.repo;
 const IDLE_MIN = 30;           // 30분 동안 아무 작업이 없으면 자동 잠금
 const MAX_MB = 60;             // 한 번에 올릴 수 있는 파일 크기
-const PAGE_SKIP = /^(index|admin|materials|schedule|programs|instructor_web|deck-.*|pts-shape-teamwork)\.html$/;
+const PAGE_SKIP = /^(index|admin|materials|schedule|programs|ai-era|instructor_web|deck-.*|pts-shape-teamwork)\.html$/;
 
 const S = { token: null, tokEnc: null, dek: null, dekRaw: null, vaultMeta: null, data: null, materials: [], pages: [], tab: 'props', filter: 'up', calY: 0, calM: 0, selDay: null };
 
