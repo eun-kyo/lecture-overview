@@ -290,3 +290,5 @@ blockquote{font-size:24px;font-weight:800;color:var(--navy);line-height:1.45;mar
 .xmore{display:inline-block;margin-top:14px;font-weight:800;font-size:15px;color:#fff;background:var(--navy);border-radius:999px;padding:10px 20px;transition:.2s}
 .xmore:hover{background:var(--blue)}
 .c-hero .kicker .nnew{vertical-align:1px}
+.ccard.rep{border:2px solid var(--gold);background:linear-gradient(180deg,#fffaf0,#fff 60%)}
+.repb{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;letter-spacing:.02em;background:var(--gold);color:#fff;border-radius:999px;padding:2px 9px;vertical-align:1px}
