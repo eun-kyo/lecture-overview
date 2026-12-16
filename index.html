@@ -162,6 +162,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-col
 textarea{min-height:110px;resize:vertical}
 form .note{font-size:13px;color:var(--muted)}
 form .btn{justify-self:start}
+form .agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--muted);line-height:1.6}
+form .agree input{width:18px;height:18px;flex:none;margin-top:3px;padding:0}
+form .agree b{color:var(--navy)}
+.fallback{background:var(--sky);border-radius:12px;padding:18px 20px;display:grid;gap:12px}
+.fallback[hidden]{display:none}
+.fallback p{font-size:14px;color:var(--ink)}
+.fb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fb-btns .btn{padding:10px 18px;font-size:14px}
 
 footer{background:#08142b;color:#9fb0cc;padding:44px 0;font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -256,7 +264,7 @@ footer a:hover{color:#fff}
       <li><a href="programs.html">전체 교육과정</a></li><li><a href="schedule.html">강의 일정</a></li>
       <li><a href="#record">출강·후기</a></li>
       <li><a href="instructor_web.html">강사 소개</a></li>
-            <li><a href="admin.html" style="opacity:.6">🔒 관리자</a></li><li><a href="#contact" class="cta">교육 문의</a></li>
+            <li><a href="#contact" class="cta">교육 문의</a></li>
     </ul>
   </div>
 </header>
@@ -276,7 +284,7 @@ footer a:hover{color:#fff}
     <div class="hero-photo"><img src="images/profile.jpg" alt="정은교 강사"></div>
   </div>
   <div class="wrap stats" style="padding:0">
-    <div class="stat"><b>30년+</b><span>기자·PD·작가 7년 + 공기업 27년</span></div>
+    <div class="stat"><b>30년+</b><span>공기업 27년 · 언론·방송 경력</span></div>
     <div class="stat"><b>17년</b><span>CEO 스피치 전담 작성</span></div>
     <div class="stat"><b>4.6~4.8</b><span>교육 만족도 (5점 만점)</span></div>
     <div class="stat"><b style="font-size:clamp(18px,2vw,24px);padding-top:4px">PTS·MBTI·FIRO-B</b><span>심리유형 진단 전문성</span></div>
@@ -321,7 +329,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="eyebrow">Four Lecture Areas</div>
     <h2 class="title">네 가지 강의 분야</h2>
-    <div class="grid4 axis"><a class="card fcat" href="programs.html#leadership"><span class="no">7개 과정</span><h3>리더십</h3><div class="sub">판단하고, 전하고, 바로 세우는 리더</div><p>팀장과 경영진이 AI 시대에 판단하고 위임하는 법, 방향을 전하는 메시지, 기준과 존중의 대화, 변화관리, 그리고 조직의 신뢰를 지키는 청렴·윤리까지 다룹니다.</p><span class="lmore">대표 · AI에게 맡길 일, 사람이 판단할 일 →</span></a><a class="card fcat" href="programs.html#communication"><span class="no">7개 과정</span><h3>소통</h3><div class="sub">다름을 이해하면 함께 일하는 방식이 달라집니다</div><p>PTS · MBTI · FIRO-B 진단으로 서로의 차이를 확인하고, 팀빌딩과 갈등관리, 세대 간 소통, 변화 속 마음 관리, 어려운 고객과의 대화까지 사람 사이의 일을 다룹니다.</p><span class="lmore">대표 · 도형으로 여는 우리 팀 사용설명서 →</span></a><a class="card fcat" href="programs.html#ai"><span class="no">4개 과정</span><h3>AI</h3><div class="sub">같은 AI로 다른 결과를 만드는 질문</div><p>AI 기능을 소개하는 교육이 아니라, 질문의 각도를 바꾸고 답을 검증해 내 업무와 결정에 바로 쓰는 실무 과정입니다.</p><span class="lmore">대표 · 같은 AI, 다른 결과 →</span></a><a class="card fcat" href="programs.html#second-life"><span class="no">5개 과정</span><h3>제2의 인생 설계</h3><div class="sub">쌓아 온 경험이 다음 장의 자산이 되도록</div><p>일의 다음 장을 설계하고, 경험을 강의와 상담이라는 새로운 일로 잇고, AI를 생활 속 도구로 익히는 과정입니다.</p><span class="lmore">대표 · 일의 다음 장을 설계합니다 →</span></a></div>
+    <div class="grid4 axis"><a class="card fcat" href="programs.html#leadership"><span class="no">7개 과정</span><h3>리더십</h3><div class="sub">판단하고, 전하고, 바로 세우는 리더</div><p>팀장과 경영진이 AI 시대에 판단하고 위임하는 법, 방향을 전하는 메시지, 기준과 존중의 대화, 변화관리, 그리고 조직의 신뢰를 지키는 청렴·윤리까지 다룹니다.</p><span class="lmore">대표 · AI에게 맡길 일, 사람이 판단할 일 →</span></a><a class="card fcat" href="programs.html#communication"><span class="no">7개 과정</span><h3>소통</h3><div class="sub">다름을 이해하면 함께 일하는 방식이 달라집니다</div><p>PTS · MBTI · FIRO-B 진단으로 서로의 차이를 확인하고, 팀빌딩과 갈등관리, 세대 간 소통, 변화 속 마음 관리, 어려운 고객과의 대화까지 사람 사이의 일을 다룹니다.</p><span class="lmore">대표 · 도형으로 여는 우리 팀 사용설명서 →</span></a><a class="card fcat" href="programs.html#ai"><span class="no">4개 과정</span><h3>AI</h3><div class="sub">같은 AI로 다른 결과를 만드는 질문</div><p>AI 기능을 소개하는 교육이 아니라, 질문의 각도를 바꾸고 답을 검증해 내 업무와 결정에 바로 쓰는 실무 과정입니다.</p><span class="lmore">대표 · 같은 AI, 다른 결과 →</span></a><a class="card fcat" href="programs.html#second-life"><span class="no">5개 과정</span><h3>제2의 인생 설계</h3><div class="sub">쌓아 온 경험이 다음 장의 자산이 되도록</div><p>일의 다음 장을 설계하고, 경험을 강의와 상담이라는 새로운 일로 잇고, AI를 생활 속 도구로 익히는 과정입니다.</p><span class="lmore">대표 · 명함 내려놓은 다음 날, 내 이름으로 시작합니다 →</span></a></div>
   </div>
 </section>
 
@@ -357,7 +365,7 @@ footer a:hover{color:#fff}
       </a>
       <a class="card lcard" href="life-next-chapter.html">
         <span class="no">제2의 인생 설계 대표 과정</span>
-        <h3>일의 다음 장을 설계합니다</h3>
+        <h3>명함 내려놓은 다음 날, 내 이름으로 시작합니다</h3>
         <div class="sub">인생 후반전의 관계와 생애 설계</div>
         <div class="meta"><span>퇴직 예정 임직원 · 중장년 재직자 · 부부 동반 가능</span><span>3시간 / 6시간</span></div>
         <p>직장을 나온 뒤의 시간은 재테크만으로 준비되지 않습니다. 직함 없이 나를 다시 소개하고, 쌓아 온 경험을 다음 일로 잇고, 가까운 관계를 다시 맞추며, 첫 1년의 계획을 세우는 과정입니다.</p>
@@ -420,6 +428,7 @@ footer a:hover{color:#fff}
             <li>크리비즈 교육사업본부 이사·대표강사</li>
             <li>㈜인컬리지 조직개발그룹 그룹장·컨설턴트</li>
             <li>PTA-PE 심리유형분석사 양성과정 운영</li>
+            <li>ANGLE AI 질문 프레임워크 개발 · AI 실무 교육 설계</li>
           </ul></div>
           <div><h4>자격</h4><ul>
             <li>PTA-FE 심리유형분석사</li>
@@ -459,30 +468,49 @@ footer a:hover{color:#fff}
       <div class="info">
         <a href="mailto:souveraine@naver.com"><i>✉</i><span><small>이메일</small><b>souveraine@naver.com</b></span></a>
         <a href="tel:01052946207"><i>☎</i><span><small>전화</small><b>010-5294-6207</b></span></a>
+        <a href="sms:01052946207"><i>✎</i><span><small>문자</small><b>010-5294-6207</b></span></a>
         <div><i>⌂</i><span><small>교육 지역</small><b>전국 출강</b></span></div>
       </div>
       <form id="inquiry">
         <label>기관·회사명<input name="org" required></label>
-        <label>담당자 성함<input name="name" required></label>
+        <label>담당자 성함 · 직함<input name="name" placeholder="예) 홍길동 과장" required></label>
         <label>연락처<input name="phone" type="tel" required></label>
-        <label>이메일<input name="email" type="email"></label>
+        <label>이메일<input name="email" type="email" required></label>
         <label>관심 분야
           <select name="course">
             <option>아직 정하지 않음 / 상담 희망</option>
-            <option>AI가 올린 기안, 대표님은 결재하시겠습니까?</option>
-            <option>대표의 한 문장, 조직의 다음 행동</option>
-            <option>같은 AI, 다른 결과</option>
-            <option>팀장은 통역사다</option>
-            <option>같은 말인데, 왜 다르게 들릴까?</option>
-            <option>도형으로 여는 우리 팀 사용설명서</option>
+            <optgroup label="분야별 대표 과정">
+              <option>AI에게 맡길 일, 사람이 판단할 일 (리더십)</option>
+              <option>도형으로 여는 우리 팀 사용설명서 (소통)</option>
+              <option>같은 AI, 다른 결과 (AI)</option>
+              <option>명함 내려놓은 다음 날, 내 이름으로 시작합니다 (제2의 인생 설계)</option>
+            </optgroup>
+            <optgroup label="그 밖의 과정">
+              <option>AI가 올린 기안, 대표님은 결재하시겠습니까?</option>
+              <option>대표의 한 문장, 조직의 다음 행동</option>
+              <option>팀장은 통역사다</option>
+              <option>같은 말인데, 왜 다르게 들릴까?</option>
+            </optgroup>
             <option>기타 (리더십·소통·갈등관리·심리유형 등)</option>
           </select>
         </label>
         <label>교육 대상 · 인원<input name="target" placeholder="예) 팀장급 30명"></label>
+        <label>교육 지역<input name="region" placeholder="예) 서울 강남, 세종"></label>
         <label class="full">희망 일정 · 시간<input name="date" placeholder="예) 3월 중순, 4시간"></label>
         <label class="full">문의 내용<textarea name="msg" placeholder="조직의 상황이나 교육으로 기대하는 변화를 적어주시면 설계에 도움이 됩니다."></textarea></label>
+        <label class="full agree"><input type="checkbox" name="agree" required><span><b>개인정보 수집·이용에 동의합니다 (필수)</b><br>수집 항목: 기관·회사명, 담당자 성함·직함, 연락처, 이메일 · 이용 목적: 교육 상담과 제안서 발송 · 보관: 상담 목적을 이룬 뒤 지체 없이 파기</span></label>
         <button type="submit" class="btn btn-gold">문의 보내기</button>
-        <p class="note full">‘문의 보내기’를 누르면 작성하신 내용이 담긴 메일 창이 열립니다. 입력하신 정보는 교육 상담 목적으로만 사용합니다.</p>
+        <p class="note full">‘문의 보내기’를 누르면 작성하신 내용이 담긴 메일 창이 열립니다. 메일 창이 열리지 않으면 아래에 나오는 버튼으로 보내 주세요.</p>
+        <div class="fallback full" id="fallback" hidden>
+          <p><b>메일 창이 열리지 않았나요?</b> 작성하신 내용을 복사해 메일이나 문자로 보내 주시거나, 전화로 연락 주세요.</p>
+          <div class="fb-btns">
+            <button type="button" class="btn btn-navy" data-copy="body">문의 내용 복사</button>
+            <button type="button" class="btn btn-ghost" data-copy="mail">이메일 주소 복사</button>
+            <a class="btn btn-ghost" href="sms:01052946207">문자 보내기</a>
+            <a class="btn btn-ghost" href="tel:01052946207">전화하기</a>
+          </div>
+          <p class="note" id="copied" aria-live="polite"></p>
+        </div>
       </form>
     </div>
   </div>
@@ -515,20 +543,42 @@ footer a:hover{color:#fff}
     menu.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
   }));
+  const MAIL = 'souveraine@naver.com';
+  let lastBody = '';
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } finally { ta.remove(); }
+    return Promise.resolve();
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const isBody = b.dataset.copy === 'body';
+    copyText(isBody ? lastBody : MAIL).then(() => {
+      document.getElementById('copied').textContent = isBody
+        ? '문의 내용을 복사했습니다. 메일이나 문자에 붙여 넣어 보내 주세요.'
+        : '이메일 주소(' + MAIL + ')를 복사했습니다.';
+    }).catch(() => {
+      document.getElementById('copied').textContent = '복사하지 못했습니다. ' + MAIL + ' 로 보내 주세요.';
+    });
+  }));
   document.getElementById('inquiry').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
-    const body = `[Leader Campus 교육 문의]
+    lastBody = `[Leader Campus 교육 문의]
 기관·회사명: ${f.get('org')}
 담당자: ${f.get('name')}
 연락처: ${f.get('phone')}
 이메일: ${f.get('email')}
 관심 분야: ${f.get('course')}
 교육 대상·인원: ${f.get('target')}
+교육 지역: ${f.get('region')}
 희망 일정·시간: ${f.get('date')}
 
 ${f.get('msg')}`;
-    location.href = 'mailto:souveraine@naver.com?subject=' + encodeURIComponent('[교육문의] ' + f.get('org')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('fallback').hidden = false;
+    location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[교육문의] ' + f.get('org')) + '&body=' + encodeURIComponent(lastBody);
   });
 </script>
 </body>

@@ -83,6 +83,8 @@ a{color:inherit;text-decoration:none}
 .cat-head .tag{font-size:15px;font-weight:700;color:var(--blue)}
 .cat-head p{color:var(--muted);font-size:15px;max-width:760px;text-align:right}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.subcat{font-size:16px;font-weight:800;color:var(--navy-2);margin:0 0 12px;padding-left:10px;border-left:4px solid var(--gold)}
+.cards+.subcat{margin-top:30px}
 .ccard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:.2s}
 .ccard:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,35,71,.1);border-color:#c9d6ec}
 .ccard .no{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em}
