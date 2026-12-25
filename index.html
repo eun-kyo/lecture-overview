@@ -253,6 +253,7 @@ footer a:hover{color:#fff}
 @media (max-width:960px){.tracks{grid-template-columns:1fr}}
 .tools-frame{border-radius:22px;overflow:hidden;border:1px solid rgba(15,29,51,.10);box-shadow:0 18px 48px rgba(15,29,51,.08);background:#F7F5F0;margin-top:8px}
 .promo{text-align:center}.promo .title{margin-bottom:26px}.promo-video{width:100%;max-width:960px;margin:0 auto;border:3px solid #0F1D33;border-radius:18px;overflow:hidden;background:#0F1D33;box-shadow:0 18px 44px rgba(15,29,51,.18)}.promo-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0F1D33}
+.promo-video{position:relative}.promo-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;border:0;background:rgba(255,255,255,.88);box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,background .2s;padding:0}.promo-play svg{width:42px;height:42px;fill:#111;margin-left:6px}.promo-play:hover{transform:translate(-50%,-50%) scale(1.06);background:#fff}.promo-video.playing .promo-play{opacity:0;pointer-events:none}@media (hover:none){.promo-play{display:none}}
 </style>
 </head>
 <body>
@@ -297,11 +298,12 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="eyebrow">Leader Campus in 60 Seconds</div>
     <h2 class="title">1분으로 보는 리더캠퍼스</h2>
-    <div class="promo-video">
+    <div class="promo-video" id="promoBox">
       <video controls playsinline preload="metadata" poster="assets/leader-campus-promo-poster-v5.jpg" aria-label="1분으로 보는 리더캠퍼스 소개 영상">
         <source src="assets/leader-campus-promo-60s-v5.mp4" type="video/mp4">
         브라우저가 동영상을 지원하지 않습니다. <a href="assets/leader-campus-promo-60s-v5.mp4">영상 파일로 보기</a>
       </video>
+      <button type="button" class="promo-play" id="promoPlay" aria-label="영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
     </div>
   </div>
 </section>
@@ -621,6 +623,13 @@ window.addEventListener('message', function(e){
     }
   }
 });
+</script>
+<script>
+(function(){var box=document.getElementById('promoBox');if(!box)return;var v=box.querySelector('video'),b=document.getElementById('promoPlay');
+b.addEventListener('click',function(){v.play();});
+v.addEventListener('play',function(){box.classList.add('playing');});
+v.addEventListener('pause',function(){box.classList.remove('playing');});
+v.addEventListener('ended',function(){box.classList.remove('playing');});})();
 </script>
 </body>
 </html>
