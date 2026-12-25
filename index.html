@@ -251,6 +251,7 @@ footer a:hover{color:#fff}
 .trk a b{display:block;font-size:15.5px;line-height:1.4}
 .trk a small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 @media (max-width:960px){.tracks{grid-template-columns:1fr}}
+.tools-frame{border-radius:22px;overflow:hidden;border:1px solid rgba(15,29,51,.10);box-shadow:0 18px 48px rgba(15,29,51,.08);background:#F7F5F0;margin-top:8px}
 </style>
 </head>
 <body>
@@ -261,7 +262,7 @@ footer a:hover{color:#fff}
     <button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul class="menu" id="menu">
       <li><a href="#fields">강의 분야</a></li>
-      <li><a href="programs.html">전체 교육과정</a></li>
+      <li><a href="programs.html">전체 교육과정</a></li><li><a href="#tools">과정 추천·체험</a></li>
       <li><a href="#record">출강·후기</a></li>
       <li><a href="instructor_web.html">강사 소개</a></li>
             <li><a href="#contact" class="cta">교육 문의</a></li>
@@ -377,6 +378,18 @@ footer a:hover{color:#fff}
       <p><b>선택 모듈</b> · 위기 상황의 메시지 · AI 면담 리허설</p>
     </div>
     <div style="text-align:center;margin-top:28px"><a href="programs.html" class="btn btn-ghost">전체 교육과정 23개 보기 →</a></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="eyebrow">Program Finder · ANGLE</div>
+    <h2 class="title">우리 조직 맞춤 과정 추천기 · ANGLE 체험판</h2>
+    <p class="lead">네 번의 선택으로 우리 조직에 맞는 과정을 찾고, ANGLE 질문 프레임으로 업무 고민을 ‘다른 질문’으로 바꿔 보세요. 결과 문구와 프롬프트는 바로 복사해 쓸 수 있습니다.</p>
+    <div class="tools-frame">
+      <iframe id="lcTools" src="/tools.html" title="Leader Campus 과정 추천기 · ANGLE 질문 프레임 체험판"
+        style="width:100%;border:0;min-height:640px;display:block" allow="clipboard-write" loading="lazy"></iframe>
+    </div>
   </div>
 </section>
 
@@ -580,6 +593,20 @@ ${f.get('msg')}`;
     document.getElementById('fallback').hidden = false;
     location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[교육문의] ' + f.get('org')) + '&body=' + encodeURIComponent(lastBody);
   });
+</script>
+<script>
+window.addEventListener('message', function(e){
+  if (e.data && e.data.type === 'lc-webtool-height') {
+    var f = document.getElementById('lcTools');
+    var before = f.getBoundingClientRect();
+    f.style.height = e.data.height + 'px';
+    /* 추천기가 화면 위쪽에 있을 때 높이가 바뀌어도 보던 위치(예: #contact)가 밀리지 않게 보정 */
+    if (before.bottom <= 0) {
+      var diff = f.getBoundingClientRect().height - before.height;
+      if (diff) { window.scrollBy(0, diff); }
+    }
+  }
+});
 </script>
 </body>
 </html>
